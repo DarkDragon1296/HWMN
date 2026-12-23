@@ -1,4 +1,5 @@
 build/
 .cache/
+.cpp_tools.json
 compile_commands.json
 tests/build
