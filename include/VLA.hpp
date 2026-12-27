@@ -13,26 +13,16 @@ class VLA final {
     public: // Construstors
     VLA() = default;
 
-    /// Allocates n_ T's and tries to fill them with given values
-    /// If (values.size() < n_) and T is default init-able, 
-    ///     fills the rest with default values.
-    /// If (values.size() < n_) and T isn't default init-able,
-    ///     fills the rest with undetermined values. 
-    /// If (values.size() > n_),
-    ///     ignores the excessive values
+    /// Allocates n_ T's and copies up to n_ values.
+    /// Value-initializes any remaining elements.
     /// In order to not fall into VLA(std::initializer_list<T>) constructor,
-    ///     please make sure that either T isnt compatible with size_t, 
+    ///     make sure that either T isnt compatible with size_t, 
     ///     or that you use the regular init (), not uniform init {}
     VLA(size_t n_, std::initializer_list<T> values); 
 
-    /// Allocates n_ T's and tries to fill them with the given range
-    /// Let distance = std::distance(begin, end);
-    /// If (distance < n_) and T is default init-able, 
-    ///     fills the rest with default values.
-    /// If (distance < n_) and T isn't default init-able,
-    ///     fills the rest with undetermined values. 
-    /// If (distance > n_),
-    ///     ignores the excessive values
+    /// Allocates n_ T's and copies up to n_ elements 
+    /// from the range (the range may use input iterators). 
+    /// Value-initializes any remaining elements.
     template <typename It>
     VLA(size_t n_, It begin, It end);
 

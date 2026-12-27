@@ -8,15 +8,9 @@ template <typename T>
 VLA<T>::VLA(size_t n_, std::initializer_list<T> values) 
     : VLA(n_, values.begin(), values.end()) {}
 
-// I refuse to make this a delegated constructor of (size_t, It, It) 
-// since it will waste time calculating the distance
 template <typename T>
 VLA<T>::VLA(std::initializer_list<T> values) 
-    : data{values.size() ? new T[values.size()] : nullptr}, 
-      n{values.size()} 
-{
-    std::copy(values.begin(), values.end(), data);    
-}
+    : VLA(values.size(), values.begin(), values.end()) {}
 
 template <typename T>
 template <typename It>
@@ -24,11 +18,11 @@ VLA<T>::VLA(size_t n_, It begin, It end)
     : data{n_ ? new T[n_] : nullptr}, 
       n{n_} 
 {
-    ssize_t dist = std::distance(begin, end);
-    std::copy(begin,
-              (dist < 0 || 
-               static_cast<size_t>(dist) <= n) ? end : begin + n,
-              data);
+    size_t i = 0;
+    for (; i < n_ && begin != end; ++i, ++begin)
+        data[i] = *begin;
+    if (i < n_)
+        std::fill(data + i, data + n_, T{});
 }
 
 template <typename T>
@@ -39,8 +33,7 @@ VLA<T> VLA<T>::create(size_t n_, T value) {
 
     vla.data = new T[n_];
     vla.n = n_;
-    for (size_t i = 0; i < n_; i++)
-        vla[i] = value;
+    std::fill(vla.begin(), vla.end(), value);
 
     return vla;
 }
