@@ -1,0 +1,17 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+AccessModifierOffset: 0
+ColumnLimit: 0                        # Never auto-join or auto-wrap lines you broke manually
+PointerAlignment: Right                 # int *ptr (Left = int* ptr, Middle = int * ptr)
+NamespaceIndentation: Inner              # None | Inner | All
+AllowShortIfStatementsOnASingleLine: Never  # Never | WithoutElse | AllIfsAndElse
+AllowShortLoopsOnASingleLine: false     # true lets `for (...) foo();` stay on one line
+AllowShortFunctionsOnASingleLine: Inline # None | Empty | Inline | All
+BreakBeforeBraces: Attach               # Attach (K&R), Allman (new line), Linux, Stroustrup
+SortIncludes: CaseSensitive             # or Never if you want manual include order
+InsertBraces: false                     # true forces braces on if/for/while (clang-format 15+)
+MaxEmptyLinesToKeep: 3                # Keep up to 3 consecutive blank lines (increase as needed)
+AlignConsecutiveAssignments: Consecutive   # Optional: align `=` on consecutive lines
+AlignConsecutiveDeclarations: Consecutive  # Optional: align variable names on consecutive lines
+AlignTrailingComments:
+  Kind: Always                        # Preserve/align end-of-line comments
