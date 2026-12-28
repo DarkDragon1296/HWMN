@@ -1,9 +1,9 @@
 #pragma once
 
 #include "VLA.hpp"
-#include "ext.hpp"
 #include <ostream>
 #include <optional>
+#include <type_traits>
 
 namespace mat {
 
@@ -96,15 +96,15 @@ SqMatrixBf<T> operator-(const SqMatrixBf<T> lhs);
 
 template <typename T>
 SqMatrixBf<T> operator*(SqMatrixBf<T> lhs, 
-                        const ext::identity_type_t<T> &rhs);
+                        const std::type_identity_t<T> &rhs);
 
 template <typename T>
-SqMatrixBf<T> operator*(const ext::identity_type_t<T> &lhs, 
+SqMatrixBf<T> operator*(const std::type_identity_t<T> &lhs, 
                         SqMatrixBf<T> rhs);
 
 template <typename T>
 SqMatrixBf<T> operator/(SqMatrixBf<T> lhs, 
-                        const ext::identity_type_t<T> &rhs);
+                        const std::type_identity_t<T> &rhs);
 
 }
 #include "detail/SqMatrixBf.tpp"

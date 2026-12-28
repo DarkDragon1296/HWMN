@@ -3,7 +3,7 @@ project(test LANGUAGES CXX)
 
 include_directories(../include)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 
 add_executable(${PROJECT_NAME})
 

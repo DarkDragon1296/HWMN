@@ -107,13 +107,13 @@ SqMatrixJg<T> operator-(SqMatrixJg<T> lhs) {
 
 template <typename T>
 SqMatrixJg<T> operator*(SqMatrixJg<T> lhs, 
-                        const ext::identity_type_t<T> &rhs) {
+                        const std::type_identity_t<T> &rhs) {
     lhs *= rhs;
     return lhs;
 }
 
 template <typename T>
-SqMatrixJg<T> operator*(const ext::identity_type_t<T> &lhs, 
+SqMatrixJg<T> operator*(const std::type_identity_t<T> &lhs, 
                         SqMatrixJg<T> rhs) {
     rhs *= lhs;
     return rhs;
@@ -121,7 +121,7 @@ SqMatrixJg<T> operator*(const ext::identity_type_t<T> &lhs,
 
 template <typename T>
 SqMatrixJg<T> operator/(SqMatrixJg<T> lhs, 
-                        const ext::identity_type_t<T> &rhs) {
+                        const std::type_identity_t<T> &rhs) {
     lhs /= rhs;
     return lhs;
 }

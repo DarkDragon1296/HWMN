@@ -91,13 +91,13 @@ SqMatrixBf<T> operator-(SqMatrixBf<T> lhs) {
 
 template <typename T>
 SqMatrixBf<T> operator*(SqMatrixBf<T> lhs, 
-                        const ext::identity_type_t<T> &rhs) {
+                        const std::type_identity_t<T> &rhs) {
     lhs *= rhs;
     return lhs;
 }
 
 template <typename T>
-SqMatrixBf<T> operator*(const ext::identity_type_t<T> &lhs, 
+SqMatrixBf<T> operator*(const std::type_identity_t<T> &lhs, 
                         SqMatrixBf<T> rhs) {
     rhs *= lhs;
     return rhs;
@@ -105,7 +105,7 @@ SqMatrixBf<T> operator*(const ext::identity_type_t<T> &lhs,
 
 template <typename T>
 SqMatrixBf<T> operator/(SqMatrixBf<T> lhs, 
-                        const ext::identity_type_t<T> &rhs) {
+                        const std::type_identity_t<T> &rhs) {
     lhs /= rhs;
     return lhs;
 }
