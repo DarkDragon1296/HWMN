@@ -4,6 +4,8 @@
 
 namespace buffers {
 
+/// T must have a non-throwing destructor. A throwing destructor during
+/// array cleanup cannot be recovered from and may terminate the program.
 template <typename T>
 class VLA final {
     private:
@@ -11,7 +13,7 @@ class VLA final {
     size_t n = 0;
 
     public: // Construstors
-    VLA() = default;
+    VLA() noexcept = default;
 
     /// Allocates n_ T's and copies up to n_ values.
     /// Value-initializes any remaining elements.
@@ -37,13 +39,12 @@ class VLA final {
     VLA(VLA &&rhs) noexcept;    
     VLA &operator=(const VLA &rhs);
     VLA &operator=(VLA &&rhs) noexcept; 
-    ~VLA();
+    ~VLA() noexcept;
 
     public: // Selectors
-    /// Has no bounds checks, 
-    /// but has an assert for quicker catches in debug builds
-    T &operator[](size_t i) &;
-    const T &operator[](size_t i) const &;
+    /// Asserts that i is in bounds in debug builds; otherwise unchecked.
+    T &operator[](size_t i) & noexcept;
+    const T &operator[](size_t i) const & noexcept;
     size_t size() const noexcept;
 
     public: // Iterators
@@ -58,7 +59,8 @@ class VLA final {
     const_iterator cend()   const noexcept; 
 
     private:
-    inline void release();
+    void release() noexcept;
+    void swap(VLA &other) noexcept;
 };
 
 }

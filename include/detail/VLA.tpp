@@ -2,6 +2,7 @@
 #include "VLA.hpp"
 #include <algorithm>
 #include <cassert>
+#include <memory>
 
 namespace buffers {
 
@@ -16,14 +17,16 @@ VLA<T>::VLA(std::initializer_list<T> values)
 template <typename T>
 template <typename It>
 VLA<T>::VLA(size_t n_, It begin, It end) 
-    : data{n_ ? new T[n_] : nullptr}, 
+    : data{nullptr}, 
       n{n_} 
 {
+    std::unique_ptr<T[]> allocation(n_ ? new T[n_] : nullptr);
     size_t i = 0;
     for (; i < n_ && begin != end; ++i, ++begin)
-        data[i] = *begin;
+        allocation[i] = *begin;
     if (i < n_)
-        std::fill(data + i, data + n_, T{});
+        std::fill(allocation.get() + i, allocation.get() + n_, T{});
+    data = allocation.release();
 }
 
 template <typename T>
@@ -41,11 +44,14 @@ VLA<T> VLA<T>::create(size_t n_, T value) {
 
 template <typename T>
 VLA<T>::VLA(const VLA &rhs) 
-    : data{rhs.n ? new T[rhs.n] : nullptr},
+    : data{nullptr},
       n{rhs.n}
 {
-    if (rhs.n)
-        std::copy(rhs.data, rhs.data + rhs.n, data);
+    std::unique_ptr<T[]> allocation(rhs.n ? new T[rhs.n] : nullptr);
+    if (rhs.n) {
+        std::copy(rhs.data, rhs.data + rhs.n, allocation.get());
+        data = allocation.release();
+    }
 }
 
 template <typename T>
@@ -62,23 +68,8 @@ VLA<T> &VLA<T>::operator=(const VLA &rhs) {
     if (this == &rhs)
         return *this;
 
-    if (rhs.n != n) {
-        if (rhs.n == 0) {
-            release();
-            data = nullptr;
-            n = 0;
-        } else {
-            T *temp = new T[rhs.n];
-            std::copy(rhs.data, rhs.data + rhs.n, temp);
-            release();
-            data = temp;
-            n = rhs.n;
-        }
-    } else {
-        if (rhs.n)
-            std::copy(rhs.data, rhs.data + rhs.n, data);
-    }
-
+    VLA copy(rhs);
+    swap(copy);
     return *this;
 }
 
@@ -97,19 +88,19 @@ VLA<T> &VLA<T>::operator=(VLA &&rhs) noexcept {
 }
 
 template <typename T>
-VLA<T>::~VLA() {
+VLA<T>::~VLA() noexcept {
     release();
 }
 
 template <typename T>
-T &VLA<T>::operator[](size_t i) & { 
-    assert(i >= n);
+T &VLA<T>::operator[](size_t i) & noexcept { 
+    assert(i < n);
     return data[i]; 
 }
 
 template <typename T>
-const T &VLA<T>::operator[](size_t i) const & { 
-    assert(i >= n);
+const T &VLA<T>::operator[](size_t i) const & noexcept { 
+    assert(i < n);
     return data[i];
 }
 
@@ -144,8 +135,14 @@ typename VLA<T>::const_iterator VLA<T>::cend()   const noexcept {
 }
 
 template <typename T>
-inline void VLA<T>::release() {
+void VLA<T>::release() noexcept {
     delete[] data;
+}
+
+template <typename T>
+void VLA<T>::swap(VLA &other) noexcept {
+    std::swap(data, other.data);
+    std::swap(n, other.n);
 }
 
 }
