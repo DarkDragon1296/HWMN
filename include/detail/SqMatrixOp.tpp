@@ -279,38 +279,35 @@ T det_bareiss(const U &src) {
 
 template <typename U, typename T>
 T det_lu(const U &src) {
-    size_t n = src.size();
-    U l_mat(n), u_mat(n);
+    U mat = src;
+    size_t n = mat.size();
+    bool minus = false;
 
     if (n == 0)
         return T{};
 
-    for (size_t i = 0; i < n; i++)
-        l_mat[i][i] = static_cast<T>(1);
+    for (size_t k = 0; k < n; k++) {
+        size_t max_index = mat.max_col_elem_index(k, k);
+        if (is_zero(mat[max_index][k]))
+            return T{};
 
-    for (size_t i = 0; i < n; i++) {
-        for (size_t j = 0; j < n; j++) {
-            if (i <= j) {
-                u_mat[i][j] = src[i][j];
-                for (size_t k = 1; k <= i; k++)
-                    u_mat[i][j] -= l_mat[i][k - 1] * u_mat[k - 1][j];
-            } else {
-                l_mat[i][j] = src[i][j];
-                for (size_t k = 1; k <= j; k++)
-                    l_mat[i][j] -= l_mat[i][k - 1] * u_mat[k - 1][j];
-                l_mat[i][j] /= u_mat[j][j];
-            }
+        if (max_index != k) {
+            mat.swap_rows(k, max_index);
+            minus = !minus;
+        }
 
-            if (i == j && is_zero(u_mat[i][i]))
-                return T{};
+        for (size_t i = k + 1; i < n; i++) {
+            mat[i][k] /= mat[k][k];
+            for (size_t j = k + 1; j < n; j++)
+                mat[i][j] -= mat[i][k] * mat[k][j];
         }
     }
 
-    T res = u_mat[0][0];
+    T res = mat[0][0];
     for (size_t i = 1; i < n; i++)
-        res *= u_mat[i][i];
+        res *= mat[i][i];
 
-    return res;
+    return minus ? -res : res;
 }
 
 } // namespace mat::operations

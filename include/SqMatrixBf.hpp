@@ -78,9 +78,8 @@ class SqMatrixBf final {
 
     T det_recursion(void) const;
     T det_bareiss  (void) const;
+    // Gauss and LU algorithms use division, so avoid integer types
     T det_lu       (void) const;
-    // Gauss algorithm uses division, 
-    // so it is adviced not to use it with integer types
     T det_gauss    (void) const;
 };
 
