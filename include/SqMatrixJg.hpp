@@ -11,8 +11,7 @@ template <typename T>
 class SqMatrixJg final {
     private:
     size_t n = 0;
-    buffers::VLA<T> data = {};
-    buffers::VLA<size_t> row_offsets = {};
+    buffers::VLA<buffers::VLA<T>> data = {};
 
     public:
     SqMatrixJg() = default;
@@ -23,19 +22,8 @@ class SqMatrixJg final {
     static SqMatrixJg create_scalar(size_t n_, T value);
     static SqMatrixJg create_eye(size_t n_, T identity_value);
     
-    template <bool Constness>
-    class ProxyRow {
-        using It = std::conditional_t<Constness, 
-                                      typename buffers::VLA<T>::const_iterator,
-                                      typename buffers::VLA<T>::iterator>;
-        It row_data;
-        public:
-        ProxyRow(It row_);
-        decltype(auto) operator[](size_t col) const;
-    };
-
-    ProxyRow<false> operator[](size_t row);
-    ProxyRow<true>  operator[](size_t row) const;
+    buffers::VLA<T>& operator[](size_t row);
+    const buffers::VLA<T>& operator[](size_t row) const;
 
     size_t size() const; 
 
@@ -82,7 +70,7 @@ class SqMatrixJg final {
     T det_gauss    (void) const;
 
     private:
-    inline void init_row_offsets();
+    inline void init_rows();
 };
 
 template <typename T>

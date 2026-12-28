@@ -7,42 +7,39 @@ namespace mat {
 
 template <typename T>
 SqMatrixJg<T>::SqMatrixJg(size_t n_) 
-    : n{n_}, 
-      data{buffers::VLA<T>::create(n_ * n_)},
-      row_offsets{buffers::VLA<size_t>::create(n_)}
+    : n{n_},
+      data{buffers::VLA<buffers::VLA<T>>::create(n_)}
 {
-    init_row_offsets();
+    init_rows();
 }
 
 template <typename T>
 SqMatrixJg<T>::SqMatrixJg(size_t n_, 
                           std::initializer_list<T> values)
-    : n{n_}, 
-      data(n_ * n_, values),
-      row_offsets{buffers::VLA<size_t>::create(n_)}
+    : SqMatrixJg(n_)
 {
-    init_row_offsets();
+    auto value = values.begin();
+    for (size_t i = 0; i < n && value != values.end(); i++)
+        for (size_t j = 0; j < n && value != values.end(); j++, ++value)
+            data[i][j] = *value;
 } 
 
 template <typename T>
 template <typename It>
 SqMatrixJg<T>::SqMatrixJg(size_t n_, It begin, It end) 
-    : n{n_}, 
-      data(n_ * n_, begin, end),
-      row_offsets{buffers::VLA<size_t>::create(n_)}
+    : SqMatrixJg(n_)
 {
-    init_row_offsets();
+    for (size_t i = 0; i < n && begin != end; i++)
+        for (size_t j = 0; j < n && begin != end; j++, ++begin)
+            data[i][j] = *begin;
 }
 
 template <typename T>
 SqMatrixJg<T> SqMatrixJg<T>::create_scalar(size_t n_, T value) {
-    SqMatrixJg<T> mat;
-
-    mat.data = buffers::VLA<T>::create(n_ * n_, value);
-    mat.row_offsets = buffers::VLA<size_t>::create(n_);
-    mat.n = n_;
-    mat.init_row_offsets();
-
+    SqMatrixJg<T> mat(n_);
+    for (size_t i = 0; i < n_; i++)
+        for (size_t j = 0; j < n_; j++)
+            mat[i][j] = value;
     return mat;
 }
 
@@ -66,26 +63,13 @@ void SqMatrixJg<T>::dump(std::ostream &sink) const {
 }
 
 template <typename T>
-template <bool Constness>
-SqMatrixJg<T>::ProxyRow<Constness>::ProxyRow(It row_) : row_data{row_} {}
-
-template <typename T>
-template <bool Constness>
-decltype(auto) // the return type is deduced (either const T& or T&) 
-SqMatrixJg<T>::ProxyRow<Constness>::operator[](size_t col) const {
-    return row_data[col];
+buffers::VLA<T>& SqMatrixJg<T>::operator[](size_t row) {
+    return data[row];
 }
 
 template <typename T>
-typename SqMatrixJg<T>::template ProxyRow<false> 
-SqMatrixJg<T>::operator[](size_t row) {
-    return ProxyRow<false>(data.begin() + row_offsets[row]);
-}
-
-template <typename T>
-typename SqMatrixJg<T>::template ProxyRow<true> 
-SqMatrixJg<T>::operator[](size_t row) const {
-    return ProxyRow<true>(data.cbegin() + row_offsets[row]);
+const buffers::VLA<T>& SqMatrixJg<T>::operator[](size_t row) const {
+    return data[row];
 }
 
 template <typename T>
@@ -164,7 +148,7 @@ void SqMatrixJg<T>::operator/=(const T &value) {
 
 template <typename T>
 void SqMatrixJg<T>::swap_rows(size_t i, size_t j) {
-    std::swap(row_offsets[i], row_offsets[j]);
+    std::swap(data[i], data[j]);
 }
 
 template <typename T>
@@ -274,9 +258,9 @@ T SqMatrixJg<T>::det_lu(void) const {
 }
     
 template <typename T>
-inline void SqMatrixJg<T>::init_row_offsets() {
+inline void SqMatrixJg<T>::init_rows() {
     for (size_t i = 0; i < n; i++)
-        row_offsets[i] = i * n;
+        data[i] = buffers::VLA<T>::create(n);
 }
 
 }
