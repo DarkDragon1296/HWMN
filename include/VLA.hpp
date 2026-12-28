@@ -40,6 +40,8 @@ class VLA final {
     ~VLA();
 
     public: // Selectors
+    /// Has no bounds checks, 
+    /// but has an assert for quicker catches in debug builds
     T &operator[](size_t i) &;
     const T &operator[](size_t i) const &;
     size_t size() const noexcept;

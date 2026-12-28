@@ -1,6 +1,7 @@
 #pragma once
 #include "VLA.hpp"
 #include <algorithm>
+#include <cassert>
 
 namespace buffers {
 
@@ -102,12 +103,14 @@ VLA<T>::~VLA() {
 
 template <typename T>
 T &VLA<T>::operator[](size_t i) & { 
+    assert(i >= n);
     return data[i]; 
 }
 
 template <typename T>
 const T &VLA<T>::operator[](size_t i) const & { 
-    return data[i]; 
+    assert(i >= n);
+    return data[i];
 }
 
 template <typename T>
