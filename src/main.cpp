@@ -1,3 +1,4 @@
+#include <chrono>
 #include "io.hpp"
 
 using namespace mat;
@@ -10,10 +11,16 @@ int main(void) {
         return EXIT_FAILURE;
 
     Input &input = opt_input.value();
-    for (auto &mat : input.bfs) {
-        std::cout << mat << "\t \\delta = " 
-                  << mat.det_recursion() << std::endl;
+
+    for (auto &mat : input.jgs) {
+        auto start = std::chrono::steady_clock::now();
+        mat.det_lu();
+        auto end = std::chrono::steady_clock::now();
+        std::chrono::duration<double, std::milli> duration = end - start;
+
+        std::cout << "( [" << mat.size() << "] time = " << duration.count() << " ms )" << std::endl;
     }
-        
+
+
     return EXIT_SUCCESS;
 }
