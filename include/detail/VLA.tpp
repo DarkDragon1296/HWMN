@@ -43,7 +43,8 @@ VLA<T>::VLA(const VLA &rhs)
     : data{rhs.n ? new T[rhs.n] : nullptr},
       n{rhs.n}
 {
-    std::copy(rhs.data, rhs.data + rhs.n, data);
+    if (rhs.n)
+        std::copy(rhs.data, rhs.data + rhs.n, data);
 }
 
 template <typename T>
@@ -73,7 +74,8 @@ VLA<T> &VLA<T>::operator=(const VLA &rhs) {
             n = rhs.n;
         }
     } else {
-        std::copy(rhs.data, rhs.data + rhs.n, data);
+        if (rhs.n)
+            std::copy(rhs.data, rhs.data + rhs.n, data);
     }
 
     return *this;
@@ -119,7 +121,7 @@ typename VLA<T>::iterator VLA<T>::begin() noexcept {
 }
 template <typename T>
 typename VLA<T>::iterator VLA<T>::end()   noexcept { 
-    return data + n; 
+    return data ? data + n : nullptr; 
 }
 template <typename T>
 typename VLA<T>::const_iterator VLA<T>::begin() const noexcept { 
@@ -127,7 +129,7 @@ typename VLA<T>::const_iterator VLA<T>::begin() const noexcept {
 }
 template <typename T>
 typename VLA<T>::const_iterator VLA<T>::end()   const noexcept { 
-    return data + n;
+    return data ? data + n : nullptr;
 }
 template <typename T>
 typename VLA<T>::const_iterator VLA<T>::cbegin() const noexcept { 
@@ -135,7 +137,7 @@ typename VLA<T>::const_iterator VLA<T>::cbegin() const noexcept {
 }
 template <typename T>
 typename VLA<T>::const_iterator VLA<T>::cend()   const noexcept { 
-    return data + n;
+    return data ? data + n : nullptr;
 }
 
 template <typename T>
