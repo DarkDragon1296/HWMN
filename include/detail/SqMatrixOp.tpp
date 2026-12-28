@@ -252,7 +252,7 @@ T det_bareiss(const U &src) {
         return T{};
 
     for (size_t k = 0; k < n - 1; k++) {
-        if (k != 0 && is_zero(mat[k][k])) {
+        if (is_zero(mat[k][k])) {
             size_t max_index = mat.max_col_elem_index(k, k);
             if (max_index == k)
                 return T{};
