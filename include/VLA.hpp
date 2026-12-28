@@ -16,11 +16,17 @@ concept VLARepeatedAssignable = requires(T &destination, const T &source) {
     destination = source;
 };
 
+template <typename T>
+concept VLAValueAssignable = requires(T &destination) {
+    destination = T{};
+};
+
 template <typename T, typename It>
-concept VLAInputAssignable = 
+concept VLAInputAssignable =
     std::input_iterator<It> &&
     requires(T &destination, It &source) {
         destination = *source;
+        destination = T{};
     };
 
 template <VLAStorageElement T>
@@ -42,7 +48,7 @@ class VLA final {
     ///     make sure that either T isnt compatible with size_t, 
     ///     or that you use the regular init (), not uniform init {}
     VLA(size_t n_, std::initializer_list<T> values)
-        requires VLARepeatedAssignable<T>;
+        requires VLARepeatedAssignable<T> && VLAValueAssignable<T>;
 
     /// Allocates n_ T's and copies up to n_ elements 
     /// from the range (the range may use input iterators). 
@@ -53,7 +59,7 @@ class VLA final {
 
     /// Allocates exactly values.size() T's and copies them over
     VLA(std::initializer_list<T> values)
-        requires VLARepeatedAssignable<T>;
+        requires VLARepeatedAssignable<T> && VLAValueAssignable<T>;
 
     /// Allocates n_ values and default inits them with selected value
     static VLA create(size_t n_, T value = T{})

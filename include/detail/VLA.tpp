@@ -8,12 +8,12 @@ namespace buffers {
 
 template <VLAStorageElement T>
 VLA<T>::VLA(size_t n_, std::initializer_list<T> values) 
-    requires VLARepeatedAssignable<T>
+    requires VLARepeatedAssignable<T> && VLAValueAssignable<T>
     : VLA(n_, values.begin(), values.end()) {}
 
 template <VLAStorageElement T>
 VLA<T>::VLA(std::initializer_list<T> values) 
-    requires VLARepeatedAssignable<T>
+    requires VLARepeatedAssignable<T> && VLAValueAssignable<T>
     : VLA(values.size(), values.begin(), values.end()) {}
 
 template <VLAStorageElement T>
@@ -27,8 +27,8 @@ VLA<T>::VLA(size_t n_, It begin, It end)
     size_t i = 0;
     for (; i < n_ && begin != end; ++i, ++begin)
         allocation[i] = *begin;
-    if (i < n_)
-        std::fill(allocation.get() + i, allocation.get() + n_, T{});
+    for (; i < n_; ++i)
+        allocation[i] = T{};
     data = allocation.release();
 }
 
