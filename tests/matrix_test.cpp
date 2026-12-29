@@ -1,6 +1,7 @@
 #include "SqMatrixBf.hpp"
 #include "SqMatrixJg.hpp"
 #include <gtest/gtest.h>
+#include <stdexcept>
 
 #define EXPECT_MATRIX(actual, size, ...) \
     expect_matrix(actual, size, __VA_ARGS__, __FILE__, __LINE__)
@@ -25,6 +26,8 @@ template <typename Matrix>
 void matrix_row_col_op_suite();
 template <typename Matrix>
 void matrix_op_suite();
+template <typename Matrix>
+void matrix_exception_suite();
 
 }
 
@@ -69,6 +72,12 @@ TEST(SqMatrixBfTest, Determinant) {
 }
 TEST(SqMatrixJgTest, Determinant) { 
     matrix_det_suite<mat::SqMatrixJg<float>>(); 
+}
+TEST(SqMatrixBfTest, CheckedAccessAndInvalidOperations) {
+    matrix_exception_suite<mat::SqMatrixBf<int>>();
+}
+TEST(SqMatrixJgTest, CheckedAccessAndInvalidOperations) {
+    matrix_exception_suite<mat::SqMatrixJg<int>>();
 }
 
 namespace { //anonymous
@@ -310,6 +319,56 @@ void matrix_op_suite() {
                    -3, -4});
 
     EXPECT_EQ(a.tr(), 5);
+}
+
+template <typename Matrix>
+void matrix_exception_suite() {
+    Matrix mat(2, {1, 2,
+                   3, 4});
+    EXPECT_TRUE(noexcept(Matrix{}));
+    EXPECT_TRUE(noexcept(mat.size()));
+    EXPECT_TRUE(noexcept(mat[0]));
+
+    EXPECT_EQ(mat.at(1, 0), 3);
+    mat.at(1, 0) = 9;
+    EXPECT_EQ(mat[1][0], 9);
+
+    const Matrix &constant = mat;
+    EXPECT_TRUE(noexcept(constant[0]));
+    EXPECT_EQ(constant.at(1, 0), 9);
+    EXPECT_THROW(mat.at(2, 0), std::out_of_range);
+    EXPECT_THROW(mat.at(0, 2), std::out_of_range);
+    EXPECT_THROW(constant.at(2, 0), std::out_of_range);
+
+    Matrix different_size(1, {5});
+    EXPECT_THROW(mat += different_size, std::invalid_argument);
+    EXPECT_THROW(mat -= different_size, std::invalid_argument);
+    EXPECT_THROW(mat + different_size, std::invalid_argument);
+    EXPECT_THROW(mat - different_size, std::invalid_argument);
+    EXPECT_THROW(mat.mul(different_size), std::invalid_argument);
+    EXPECT_MATRIX(mat, 2, {1, 2,
+                           9, 4});
+
+    EXPECT_THROW(mat.swap_rows(0, 2), std::out_of_range);
+    EXPECT_THROW(mat.swap_cols(0, 2), std::out_of_range);
+    EXPECT_THROW(mat.add_row(2, 0, 1), std::out_of_range);
+    EXPECT_THROW(mat.add_col(0, 2, 1), std::out_of_range);
+    EXPECT_THROW(mat.sub_row(0, 2, 1), std::out_of_range);
+    EXPECT_THROW(mat.sub_col(2, 0, 1), std::out_of_range);
+    EXPECT_THROW(mat.mul_row(2, 1), std::out_of_range);
+    EXPECT_THROW(mat.mul_col(2, 1), std::out_of_range);
+    EXPECT_THROW(mat.div_row(2, 1), std::out_of_range);
+    EXPECT_THROW(mat.div_col(2, 1), std::out_of_range);
+    EXPECT_THROW(mat.max_row_elem_index(2, 0), std::out_of_range);
+    EXPECT_THROW(mat.max_col_elem_index(0, 2), std::out_of_range);
+
+    EXPECT_THROW(mat /= 0, std::domain_error);
+    EXPECT_THROW(mat / 0, std::domain_error);
+    EXPECT_THROW(mat.div_row(0, 0), std::domain_error);
+    EXPECT_THROW(mat.div_col(0, 0), std::domain_error);
+    EXPECT_NO_THROW(mat::operations::require_nonzero_divisor(0.0));
+    EXPECT_MATRIX(mat, 2, {1, 2,
+                           9, 4});
 }
 
 template <typename Matrix>

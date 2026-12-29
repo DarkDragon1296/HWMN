@@ -53,7 +53,7 @@ SqMatrixJg<T> SqMatrixJg<T>::create_eye(size_t n_, T identity_value) {
 }
 
 template <typename T>
-size_t SqMatrixJg<T>::size() const { 
+size_t SqMatrixJg<T>::size() const noexcept {
     return n;
 }
 
@@ -63,13 +63,23 @@ void SqMatrixJg<T>::dump(std::ostream &sink) const {
 }
 
 template <typename T>
-buffers::VLA<T>& SqMatrixJg<T>::operator[](size_t row) {
+buffers::VLA<T>& SqMatrixJg<T>::operator[](size_t row) noexcept {
     return data[row];
 }
 
 template <typename T>
-const buffers::VLA<T>& SqMatrixJg<T>::operator[](size_t row) const {
+const buffers::VLA<T>& SqMatrixJg<T>::operator[](size_t row) const noexcept {
     return data[row];
+}
+
+template <typename T>
+T& SqMatrixJg<T>::at(size_t row, size_t col) {
+    return operations::at(*this, row, col);
+}
+
+template <typename T>
+const T& SqMatrixJg<T>::at(size_t row, size_t col) const {
+    return operations::at(*this, row, col);
 }
 
 template <typename T>
@@ -112,20 +122,12 @@ SqMatrixJg<T> operator/(SqMatrixJg<T> lhs,
 
 template <typename T>
 void SqMatrixJg<T>::operator+=(const SqMatrixJg &mat) {
-    for (size_t i = 0; i < n; i++) { 
-        for (size_t j = 0; j < n; j++) {
-            (*this)[i][j] += mat[i][j];
-        }
-    }
+    operations::add_assign(*this, mat);
 }
 
 template <typename T>
 void SqMatrixJg<T>::operator-=(const SqMatrixJg &mat) {
-    for (size_t i = 0; i < n; i++) { 
-        for (size_t j = 0; j < n; j++) {
-            (*this)[i][j] -= mat[i][j];
-        }
-    }
+    operations::sub_assign(*this, mat);
 }
 
 template <typename T>
@@ -139,6 +141,7 @@ void SqMatrixJg<T>::operator*=(const T &value) {
 
 template <typename T>
 void SqMatrixJg<T>::operator/=(const T &value) {
+    operations::require_nonzero_divisor(value);
     for (size_t i = 0; i < n; i++) { 
         for (size_t j = 0; j < n; j++) {
             (*this)[i][j] /= value;
@@ -148,6 +151,7 @@ void SqMatrixJg<T>::operator/=(const T &value) {
 
 template <typename T>
 void SqMatrixJg<T>::swap_rows(size_t i, size_t j) {
+    operations::require_valid_indices(i, j, n);
     std::swap(data[i], data[j]);
 }
 

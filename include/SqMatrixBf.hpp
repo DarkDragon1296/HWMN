@@ -14,7 +14,7 @@ class SqMatrixBf final {
     buffers::VLA<T> data = {};
 
     public:
-    SqMatrixBf() = default;
+    SqMatrixBf() noexcept = default;
     explicit SqMatrixBf(size_t n_);
     SqMatrixBf(size_t n_, std::initializer_list<T> values);
     template <typename It>
@@ -29,14 +29,16 @@ class SqMatrixBf final {
                                       typename buffers::VLA<T>::iterator>;
         It row_data;
         public:
-        ProxyRow(It row_);
-        decltype(auto) operator[](size_t col) const;
+        ProxyRow(It row_) noexcept;
+        decltype(auto) operator[](size_t col) const noexcept;
     };
 
-    ProxyRow<false> operator[](size_t row);
-    ProxyRow<true>  operator[](size_t row) const;
+    ProxyRow<false> operator[](size_t row) noexcept;
+    ProxyRow<true>  operator[](size_t row) const noexcept;
+    T& at(size_t row, size_t col);
+    const T& at(size_t row, size_t col) const;
 
-    size_t size() const; 
+    size_t size() const noexcept;
 
     void dump(std::ostream& sink) const;
 

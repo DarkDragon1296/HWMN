@@ -5,10 +5,41 @@
 #include <ostream>
 #include <type_traits>
 #include <optional>
+#include <stdexcept>
 
 namespace mat::operations {
 
 static const double FLOAT_CMP_PRECISION = 1e-6;
+
+inline void require_valid_index(size_t index, size_t n) {
+    if (index >= n)
+        throw std::out_of_range("matrix index out of range");
+}
+
+inline void require_valid_indices(size_t first, size_t second, size_t n) {
+    require_valid_index(first, n);
+    require_valid_index(second, n);
+}
+
+template <typename U, typename V>
+void require_same_size(const U &lhs, const V &rhs) {
+    if (lhs.size() != rhs.size())
+        throw std::invalid_argument("matrix dimensions must match");
+}
+
+template <typename T>
+void require_nonzero_divisor(const T &value) {
+    if constexpr (std::is_integral_v<T>) {
+        if (value == T{})
+            throw std::domain_error("matrix division by zero");
+    }
+}
+
+template <typename U>
+decltype(auto) at(U &mat, size_t row, size_t col) {
+    require_valid_indices(row, col, mat.size());
+    return mat[row][col];
+}
 
 template <typename T>
 void dump(const T &mat, std::ostream &sink) {
@@ -28,10 +59,27 @@ bool is_zero(T value) {
            : value == T{};
 }
 
+template <typename U>
+void add_assign(U &lhs, const U &rhs) {
+    require_same_size(lhs, rhs);
+    for (size_t i = 0, n = lhs.size(); i < n; i++)
+        for (size_t j = 0; j < n; j++)
+            lhs[i][j] += rhs[i][j];
+}
+
+template <typename U>
+void sub_assign(U &lhs, const U &rhs) {
+    require_same_size(lhs, rhs);
+    for (size_t i = 0, n = lhs.size(); i < n; i++)
+        for (size_t j = 0; j < n; j++)
+            lhs[i][j] -= rhs[i][j];
+}
+
 template <typename U, typename T>
 void swap_cols(U &mat, size_t i, size_t j) {
+    require_valid_indices(i, j, mat.size());
     T tmp;
-    for (int l = 0, n = mat.size(); l < n; l++) {
+    for (size_t l = 0, n = mat.size(); l < n; l++) {
         tmp = mat[l][i];
         mat[l][i] = mat[l][j];
         mat[l][j] = tmp;
@@ -40,54 +88,65 @@ void swap_cols(U &mat, size_t i, size_t j) {
 
 template <typename U, typename T>
 void add_row(U &mat, size_t i, size_t j, T coeff) {
+    require_valid_indices(i, j, mat.size());
     for (size_t col = 0, n = mat.size(); col < n; col++)
         mat[i][col] += coeff * mat[j][col];
 }
 
 template <typename U, typename T>
 void add_col(U &mat, size_t i, size_t j, T coeff) {
+    require_valid_indices(i, j, mat.size());
     for (size_t row = 0, n = mat.size(); row < n; row++)
         mat[row][i] += coeff * mat[row][j];
 }
 
 template <typename U, typename T>
 void sub_row(U &mat, size_t i, size_t j, T coeff) {
+    require_valid_indices(i, j, mat.size());
     for (size_t col = 0, n = mat.size(); col < n; col++)
         mat[i][col] -= coeff * mat[j][col];
 }
 
 template <typename U, typename T>
 void sub_col(U &mat, size_t i, size_t j, T coeff) {
+    require_valid_indices(i, j, mat.size());
     for (size_t row = 0, n = mat.size(); row < n; row++)
         mat[row][i] -= coeff * mat[row][j];
 }
 
 template <typename U, typename T>
 void mul_row(U &mat, size_t row, T value) {
+    require_valid_index(row, mat.size());
     for (size_t col = 0, n = mat.size(); col < n; col++)
         mat[row][col] *= value;
 }
 
 template <typename U, typename T>
 void mul_col(U &mat, size_t col, T value) {
+    require_valid_index(col, mat.size());
     for (size_t row = 0, n = mat.size(); row < n; row++)
         mat[row][col] *= value;
 }
 
 template <typename U, typename T>
 void div_row(U &mat, size_t row, T value) {
+    require_valid_index(row, mat.size());
+    require_nonzero_divisor(value);
     for (size_t col = 0, n = mat.size(); col < n; col++)
         mat[row][col] /= value;
 }
 
 template <typename U, typename T>
 void div_col(U &mat, size_t col, T value) {
+    require_valid_index(col, mat.size());
+    require_nonzero_divisor(value);
     for (size_t row = 0, n = mat.size(); row < n; row++)
         mat[row][col] /= value;
 }
 
 template <typename U, typename T>
 size_t max_row_elem_index(const U &mat, size_t row, size_t start) {
+    require_valid_indices(row, start, mat.size());
     size_t index = start;
     for (size_t col = start + 1, n = mat.size(); col < n; col++) {
         if (std::abs(mat[row][col]) > std::abs(mat[row][index]))
@@ -98,6 +157,7 @@ size_t max_row_elem_index(const U &mat, size_t row, size_t start) {
 
 template <typename U, typename T>
 size_t max_col_elem_index(const U &mat, size_t col, size_t start) {
+    require_valid_indices(col, start, mat.size());
     size_t index = start;
     for (size_t row = start + 1, n = mat.size(); row < n; row++) {
         if (std::abs(mat[row][col]) > std::abs(mat[index][col]))
@@ -147,6 +207,7 @@ std::optional<U> minor(const U &mat, size_t row, size_t col) {
 
 template <typename U>
 U mul(const U &mat1, const U &mat2) {
+    require_same_size(mat1, mat2);
     size_t n = mat1.size();
     U res_mat(n);
 

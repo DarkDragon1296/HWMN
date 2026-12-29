@@ -14,7 +14,7 @@ class SqMatrixJg final {
     buffers::VLA<buffers::VLA<T>> data = {};
 
     public:
-    SqMatrixJg() = default;
+    SqMatrixJg() noexcept = default;
     explicit SqMatrixJg(size_t n_);
     SqMatrixJg(size_t n_, std::initializer_list<T> values);
     template <typename It>
@@ -22,10 +22,12 @@ class SqMatrixJg final {
     static SqMatrixJg create_scalar(size_t n_, T value);
     static SqMatrixJg create_eye(size_t n_, T identity_value);
     
-    buffers::VLA<T>& operator[](size_t row);
-    const buffers::VLA<T>& operator[](size_t row) const;
+    buffers::VLA<T>& operator[](size_t row) noexcept;
+    const buffers::VLA<T>& operator[](size_t row) const noexcept;
+    T& at(size_t row, size_t col);
+    const T& at(size_t row, size_t col) const;
 
-    size_t size() const; 
+    size_t size() const noexcept;
 
     void dump(std::ostream& sink) const;
 

@@ -40,7 +40,7 @@ SqMatrixBf<T>::SqMatrixBf(size_t n_, It begin, It end)
       data(n_ * n_, begin, end) {}
 
 template <typename T>
-size_t SqMatrixBf<T>::size() const { 
+size_t SqMatrixBf<T>::size() const noexcept {
     return n;
 }
 
@@ -51,25 +51,36 @@ void SqMatrixBf<T>::dump(std::ostream &sink) const {
 
 template <typename T>
 template <bool Constness>
-SqMatrixBf<T>::ProxyRow<Constness>::ProxyRow(It row_) : row_data{row_} {}
+SqMatrixBf<T>::ProxyRow<Constness>::ProxyRow(It row_) noexcept
+    : row_data{row_} {}
 
 template <typename T>
 template <bool Constness>
-decltype(auto) // the return type is deduced (either const T& or T&) 
-SqMatrixBf<T>::ProxyRow<Constness>::operator[](size_t col) const {
+decltype(auto) // the return type is deduced (either const T& or T&)
+SqMatrixBf<T>::ProxyRow<Constness>::operator[](size_t col) const noexcept {
     return row_data[col];
 }
 
 template <typename T>
 typename SqMatrixBf<T>::template ProxyRow<false> 
-SqMatrixBf<T>::operator[](size_t row) {
+SqMatrixBf<T>::operator[](size_t row) noexcept {
     return ProxyRow<false>(data.begin() + n * row);
 }
 
 template <typename T>
 typename SqMatrixBf<T>::template ProxyRow<true> 
-SqMatrixBf<T>::operator[](size_t row) const {
+SqMatrixBf<T>::operator[](size_t row) const noexcept {
     return ProxyRow<true>(data.cbegin() + n * row);
+}
+
+template <typename T>
+T& SqMatrixBf<T>::at(size_t row, size_t col) {
+    return operations::at(*this, row, col);
+}
+
+template <typename T>
+const T& SqMatrixBf<T>::at(size_t row, size_t col) const {
+    return operations::at(*this, row, col);
 }
 
 template <typename T>
@@ -112,20 +123,12 @@ SqMatrixBf<T> operator/(SqMatrixBf<T> lhs,
 
 template <typename T>
 void SqMatrixBf<T>::operator+=(const SqMatrixBf &mat) {
-    for (size_t i = 0; i < n; i++) { 
-        for (size_t j = 0; j < n; j++) {
-            (*this)[i][j] += mat[i][j];
-        }
-    }
+    operations::add_assign(*this, mat);
 }
 
 template <typename T>
 void SqMatrixBf<T>::operator-=(const SqMatrixBf &mat) {
-    for (size_t i = 0; i < n; i++) { 
-        for (size_t j = 0; j < n; j++) {
-            (*this)[i][j] -= mat[i][j];
-        }
-    }
+    operations::sub_assign(*this, mat);
 }
 
 template <typename T>
@@ -139,6 +142,7 @@ void SqMatrixBf<T>::operator*=(const T &value) {
 
 template <typename T>
 void SqMatrixBf<T>::operator/=(const T &value) {
+    operations::require_nonzero_divisor(value);
     for (size_t i = 0; i < n; i++) { 
         for (size_t j = 0; j < n; j++) {
             (*this)[i][j] /= value;
@@ -148,6 +152,7 @@ void SqMatrixBf<T>::operator/=(const T &value) {
 
 template <typename T>
 void SqMatrixBf<T>::swap_rows(size_t i, size_t j) {
+    operations::require_valid_indices(i, j, n);
     T tmp;
     for (size_t l = 0; l < n; l++) {
         tmp = (*this)[i][l];
