@@ -2,12 +2,10 @@
 #include <gtest/gtest.h>
 
 #include <array>
-#include <concepts>
 #include <iterator>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
-#include <type_traits>
 #include <utility>
 
 using namespace buffers;
@@ -64,12 +62,6 @@ struct ThrowingAssignment {
         return *this;
     }
 };
-
-static_assert(VLAStorageElement<int>);
-static_assert(VLAStorageElement<std::unique_ptr<int>>);
-static_assert(!VLARepeatedAssignable<std::unique_ptr<int>>);
-static_assert(!std::copy_constructible<VLA<std::unique_ptr<int>>>);
-static_assert(!std::is_copy_assignable_v<VLA<std::unique_ptr<int>>>);
 
 } // namespace
 

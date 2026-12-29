@@ -7,19 +7,16 @@
 
 namespace buffers {
 
-template <VLAStorageElement T>
+template <typename T>
 VLA<T>::VLA(size_t n_, std::initializer_list<T> values) 
-    requires VLARepeatedAssignable<T> && VLAValueAssignable<T>
     : VLA(n_, values.begin(), values.end()) {}
 
-template <VLAStorageElement T>
+template <typename T>
 VLA<T>::VLA(std::initializer_list<T> values) 
-    requires VLARepeatedAssignable<T> && VLAValueAssignable<T>
     : VLA(values.size(), values.begin(), values.end()) {}
 
-template <VLAStorageElement T>
-template <std::input_iterator It>
-    requires VLAInputAssignable<T, It>
+template <typename T>
+template <typename It>
 VLA<T>::VLA(size_t n_, It begin, It end) 
     : data{nullptr}, 
       n{n_} 
@@ -33,10 +30,8 @@ VLA<T>::VLA(size_t n_, It begin, It end)
     data = allocation.release();
 }
 
-template <VLAStorageElement T>
-VLA<T> VLA<T>::create(size_t n_, T value)
-    requires VLARepeatedAssignable<T>
-{
+template <typename T>
+VLA<T> VLA<T>::create(size_t n_, T value) {
     VLA vla;
     if (!n_)
         return vla;
@@ -48,9 +43,8 @@ VLA<T> VLA<T>::create(size_t n_, T value)
     return vla;
 }
 
-template <VLAStorageElement T>
-VLA<T>::VLA(const VLA &rhs) 
-    requires VLARepeatedAssignable<T>
+template <typename T>
+VLA<T>::VLA(const VLA &rhs)
     : data{nullptr},
       n{rhs.n}
 {
@@ -61,7 +55,7 @@ VLA<T>::VLA(const VLA &rhs)
     }
 }
 
-template <VLAStorageElement T>
+template <typename T>
 VLA<T>::VLA(VLA &&rhs) noexcept 
     : data{rhs.data},
       n{rhs.n}
@@ -70,10 +64,8 @@ VLA<T>::VLA(VLA &&rhs) noexcept
     rhs.n    = 0;
 }
 
-template <VLAStorageElement T>
-VLA<T> &VLA<T>::operator=(const VLA &rhs)
-    requires VLARepeatedAssignable<T>
-{
+template <typename T>
+VLA<T> &VLA<T>::operator=(const VLA &rhs) {
     if (this == &rhs)
         return *this;
 
@@ -82,7 +74,7 @@ VLA<T> &VLA<T>::operator=(const VLA &rhs)
     return *this;
 }
 
-template <VLAStorageElement T>
+template <typename T>
 VLA<T> &VLA<T>::operator=(VLA &&rhs) noexcept {
     if (this == &rhs)
         return *this;
@@ -96,73 +88,73 @@ VLA<T> &VLA<T>::operator=(VLA &&rhs) noexcept {
     return *this;
 }
 
-template <VLAStorageElement T>
+template <typename T>
 VLA<T>::~VLA() noexcept {
     release();
 }
 
-template <VLAStorageElement T>
+template <typename T>
 T &VLA<T>::operator[](size_t i) & noexcept { 
     assert(i < n);
     return data[i]; 
 }
 
-template <VLAStorageElement T>
+template <typename T>
 const T &VLA<T>::operator[](size_t i) const & noexcept { 
     assert(i < n);
     return data[i];
 }
 
-template <VLAStorageElement T>
+template <typename T>
 T &VLA<T>::at(size_t i) & {
     if (i >= n)
         throw std::out_of_range("VLA index out of range");
     return data[i];
 }
 
-template <VLAStorageElement T>
+template <typename T>
 const T &VLA<T>::at(size_t i) const & {
     if (i >= n)
         throw std::out_of_range("VLA index out of range");
     return data[i];
 }
 
-template <VLAStorageElement T>
+template <typename T>
 size_t VLA<T>::size() const noexcept { 
     return n; 
 }
 
-template <VLAStorageElement T>
+template <typename T>
 typename VLA<T>::iterator VLA<T>::begin() & noexcept {
     return data; 
 }
-template <VLAStorageElement T>
+template <typename T>
 typename VLA<T>::iterator VLA<T>::end() & noexcept {
     return data ? data + n : nullptr; 
 }
-template <VLAStorageElement T>
+template <typename T>
 typename VLA<T>::const_iterator VLA<T>::begin() const & noexcept {
     return data;
 }
-template <VLAStorageElement T>
+template <typename T>
 typename VLA<T>::const_iterator VLA<T>::end() const & noexcept {
     return data ? data + n : nullptr;
 }
-template <VLAStorageElement T>
+template <typename T>
 typename VLA<T>::const_iterator VLA<T>::cbegin() const & noexcept {
     return data; 
 }
-template <VLAStorageElement T>
+template <typename T>
 typename VLA<T>::const_iterator VLA<T>::cend() const & noexcept {
     return data ? data + n : nullptr;
 }
 
-template <VLAStorageElement T>
+template <typename T>
 void VLA<T>::release() noexcept {
     delete[] data;
 }
 
-template <VLAStorageElement T>
+template <typename T>
 void VLA<T>::swap(VLA &other) noexcept {
     std::swap(data, other.data);
     std::swap(n, other.n);

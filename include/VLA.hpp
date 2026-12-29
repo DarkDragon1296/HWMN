@@ -1,38 +1,15 @@
 #pragma once
-#include <concepts>
 #include <cstddef>
 #include <initializer_list>
-#include <iterator>
 #include <type_traits>
 
 namespace buffers {
 
 template <typename T>
-concept VLAStorageElement = std::default_initializable<T> && 
-                            std::is_nothrow_destructible_v<T>;
-
-template <typename T>
-concept VLARepeatedAssignable = requires(T &destination, const T &source) {
-    destination = source;
-};
-
-template <typename T>
-concept VLAValueAssignable = requires(T &destination) {
-    destination = T{};
-};
-
-template <typename T, typename It>
-concept VLAInputAssignable =
-    std::input_iterator<It> &&
-    requires(T &destination, It &source) {
-        destination = *source;
-        destination = T{};
-    };
-
-template <VLAStorageElement T>
 class VLA final {
-    static_assert(VLAStorageElement<T>,
-                  "VLA<T> requires a default-initializable type with a "
+    static_assert(std::is_default_constructible_v<T> &&
+                  std::is_nothrow_destructible_v<T>,
+                  "VLA<T> needs a default-constructible type with a "
                   "non-throwing destructor");
 
     private:
@@ -47,30 +24,24 @@ class VLA final {
     /// In order to not fall into VLA(std::initializer_list<T>) constructor,
     ///     make sure that either T isnt compatible with size_t, 
     ///     or that you use the regular init (), not uniform init {}
-    VLA(size_t n_, std::initializer_list<T> values)
-        requires VLARepeatedAssignable<T> && VLAValueAssignable<T>;
+    VLA(size_t n_, std::initializer_list<T> values);
 
     /// Allocates n_ T's and copies up to n_ elements 
     /// from the range (the range may use input iterators). 
     /// Value-initializes any remaining elements.
-    template <std::input_iterator It>
-        requires VLAInputAssignable<T, It>
+    template <typename It>
     VLA(size_t n_, It begin, It end);
 
     /// Allocates exactly values.size() T's and copies them over
-    VLA(std::initializer_list<T> values)
-        requires VLARepeatedAssignable<T> && VLAValueAssignable<T>;
+    VLA(std::initializer_list<T> values);
 
     /// Allocates n_ values and default inits them with selected value
-    static VLA create(size_t n_, T value = T{})
-        requires VLARepeatedAssignable<T>;
+    static VLA create(size_t n_, T value = T{});
 
     public: // Rule of Five
-    VLA(const VLA &rhs)
-        requires VLARepeatedAssignable<T>;
+    VLA(const VLA &rhs);
     VLA(VLA &&rhs) noexcept;    
-    VLA &operator=(const VLA &rhs)
-        requires VLARepeatedAssignable<T>;
+    VLA &operator=(const VLA &rhs);
     VLA &operator=(VLA &&rhs) noexcept; 
     ~VLA() noexcept;
 
