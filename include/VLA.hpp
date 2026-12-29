@@ -78,18 +78,31 @@ class VLA final {
     /// Asserts that i is in bounds in debug builds; otherwise unchecked.
     T &operator[](size_t i) & noexcept;
     const T &operator[](size_t i) const & noexcept;
+    T &operator[](size_t i) && = delete;
+    const T &operator[](size_t i) const && = delete;
+    /// Throws std::out_of_range if out of bounds
+    T &at(size_t i) &;
+    const T &at(size_t i) const &;
+    T &at(size_t i) && = delete;
+    const T &at(size_t i) const && = delete;
     size_t size() const noexcept;
 
     public: // Iterators
     using iterator       = T *;
     using const_iterator = const T *;
 
-    iterator       begin()        noexcept;
-    iterator       end()          noexcept; 
-    const_iterator begin()  const noexcept; 
-    const_iterator end()    const noexcept; 
-    const_iterator cbegin() const noexcept; 
-    const_iterator cend()   const noexcept; 
+    iterator       begin() & noexcept;
+    iterator       end() & noexcept;
+    const_iterator begin() const & noexcept;
+    const_iterator end() const & noexcept;
+    const_iterator cbegin() const & noexcept;
+    const_iterator cend() const & noexcept;
+    iterator       begin() && = delete;
+    iterator       end() && = delete;
+    const_iterator begin() const && = delete;
+    const_iterator end() const && = delete;
+    const_iterator cbegin() const && = delete;
+    const_iterator cend() const && = delete;
 
     private:
     void release() noexcept;

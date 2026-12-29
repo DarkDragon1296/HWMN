@@ -33,10 +33,14 @@ class SqMatrixBf final {
         decltype(auto) operator[](size_t col) const noexcept;
     };
 
-    ProxyRow<false> operator[](size_t row) noexcept;
-    ProxyRow<true>  operator[](size_t row) const noexcept;
-    T& at(size_t row, size_t col);
-    const T& at(size_t row, size_t col) const;
+    ProxyRow<false> operator[](size_t row) & noexcept;
+    ProxyRow<true>  operator[](size_t row) const & noexcept;
+    ProxyRow<false> operator[](size_t row) && = delete;
+    ProxyRow<true>  operator[](size_t row) const && = delete;
+    T& at(size_t row, size_t col) &;
+    const T& at(size_t row, size_t col) const &;
+    T& at(size_t row, size_t col) && = delete;
+    const T& at(size_t row, size_t col) const && = delete;
 
     size_t size() const noexcept;
 

@@ -45,11 +45,7 @@ SqMatrixJg<T> SqMatrixJg<T>::create_scalar(size_t n_, T value) {
 
 template <typename T>
 SqMatrixJg<T> SqMatrixJg<T>::create_eye(size_t n_, T identity_value) {
-    SqMatrixJg<T> mat(n_);
-    for (size_t i = 0; i < n_; i++)
-        mat[i][i] = identity_value;
-
-    return mat;
+    return operations::create_eye<SqMatrixJg<T>>(n_, identity_value);
 }
 
 template <typename T>
@@ -63,22 +59,22 @@ void SqMatrixJg<T>::dump(std::ostream &sink) const {
 }
 
 template <typename T>
-buffers::VLA<T>& SqMatrixJg<T>::operator[](size_t row) noexcept {
+buffers::VLA<T>& SqMatrixJg<T>::operator[](size_t row) & noexcept {
     return data[row];
 }
 
 template <typename T>
-const buffers::VLA<T>& SqMatrixJg<T>::operator[](size_t row) const noexcept {
+const buffers::VLA<T>& SqMatrixJg<T>::operator[](size_t row) const & noexcept {
     return data[row];
 }
 
 template <typename T>
-T& SqMatrixJg<T>::at(size_t row, size_t col) {
+T& SqMatrixJg<T>::at(size_t row, size_t col) & {
     return operations::at(*this, row, col);
 }
 
 template <typename T>
-const T& SqMatrixJg<T>::at(size_t row, size_t col) const {
+const T& SqMatrixJg<T>::at(size_t row, size_t col) const & {
     return operations::at(*this, row, col);
 }
 
@@ -132,21 +128,12 @@ void SqMatrixJg<T>::operator-=(const SqMatrixJg &mat) {
 
 template <typename T>
 void SqMatrixJg<T>::operator*=(const T &value) {
-    for (size_t i = 0; i < n; i++) { 
-        for (size_t j = 0; j < n; j++) {
-            (*this)[i][j] *= value;
-        }
-    }
+    operations::scale_assign(*this, value);
 }
 
 template <typename T>
 void SqMatrixJg<T>::operator/=(const T &value) {
-    operations::require_nonzero_divisor(value);
-    for (size_t i = 0; i < n; i++) { 
-        for (size_t j = 0; j < n; j++) {
-            (*this)[i][j] /= value;
-        }
-    }
+    operations::divide_assign(*this, value);
 }
 
 template <typename T>

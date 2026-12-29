@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cassert>
 #include <memory>
+#include <stdexcept>
 
 namespace buffers {
 
@@ -113,32 +114,46 @@ const T &VLA<T>::operator[](size_t i) const & noexcept {
 }
 
 template <VLAStorageElement T>
+T &VLA<T>::at(size_t i) & {
+    if (i >= n)
+        throw std::out_of_range("VLA index out of range");
+    return data[i];
+}
+
+template <VLAStorageElement T>
+const T &VLA<T>::at(size_t i) const & {
+    if (i >= n)
+        throw std::out_of_range("VLA index out of range");
+    return data[i];
+}
+
+template <VLAStorageElement T>
 size_t VLA<T>::size() const noexcept { 
     return n; 
 }
 
 template <VLAStorageElement T>
-typename VLA<T>::iterator VLA<T>::begin() noexcept { 
+typename VLA<T>::iterator VLA<T>::begin() & noexcept {
     return data; 
 }
 template <VLAStorageElement T>
-typename VLA<T>::iterator VLA<T>::end()   noexcept { 
+typename VLA<T>::iterator VLA<T>::end() & noexcept {
     return data ? data + n : nullptr; 
 }
 template <VLAStorageElement T>
-typename VLA<T>::const_iterator VLA<T>::begin() const noexcept { 
+typename VLA<T>::const_iterator VLA<T>::begin() const & noexcept {
     return data;
 }
 template <VLAStorageElement T>
-typename VLA<T>::const_iterator VLA<T>::end()   const noexcept { 
+typename VLA<T>::const_iterator VLA<T>::end() const & noexcept {
     return data ? data + n : nullptr;
 }
 template <VLAStorageElement T>
-typename VLA<T>::const_iterator VLA<T>::cbegin() const noexcept { 
+typename VLA<T>::const_iterator VLA<T>::cbegin() const & noexcept {
     return data; 
 }
 template <VLAStorageElement T>
-typename VLA<T>::const_iterator VLA<T>::cend()   const noexcept { 
+typename VLA<T>::const_iterator VLA<T>::cend() const & noexcept {
     return data ? data + n : nullptr;
 }
 

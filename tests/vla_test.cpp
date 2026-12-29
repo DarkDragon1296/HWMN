@@ -170,6 +170,21 @@ TEST(VLATest, MutableAndConstIteration) {
     EXPECT_EQ(constant[1], 9);
 }
 
+TEST(VLATest, CheckedAccessThrowsOutOfRange) {
+    VLA<int> values{1, 2, 3};
+    EXPECT_EQ(values.at(0), 1);
+    values.at(1) = 9;
+    EXPECT_EQ(values[1], 9);
+
+    const VLA<int> &constant = values;
+    EXPECT_EQ(constant.at(1), 9);
+    EXPECT_THROW(values.at(values.size()), std::out_of_range);
+    EXPECT_THROW(constant.at(values.size()), std::out_of_range);
+
+    VLA<int> empty;
+    EXPECT_THROW(empty.at(0), std::out_of_range);
+}
+
 TEST(VLATest, CopyConstructionIsIndependent) {
     VLA<int> source{1, 2, 3};
     VLA<int> copy(source);

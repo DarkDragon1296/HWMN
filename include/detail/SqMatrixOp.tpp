@@ -76,6 +76,29 @@ void sub_assign(U &lhs, const U &rhs) {
 }
 
 template <typename U, typename T>
+U create_eye(size_t n, T identity_value) {
+    U mat(n);
+    for (size_t i = 0; i < n; i++)
+        mat[i][i] = identity_value;
+    return mat;
+}
+
+template <typename U, typename T>
+void scale_assign(U &mat, const T &value) {
+    for (size_t i = 0, n = mat.size(); i < n; i++)
+        for (size_t j = 0; j < n; j++)
+            mat[i][j] *= value;
+}
+
+template <typename U, typename T>
+void divide_assign(U &mat, const T &value) {
+    require_nonzero_divisor(value);
+    for (size_t i = 0, n = mat.size(); i < n; i++)
+        for (size_t j = 0; j < n; j++)
+            mat[i][j] /= value;
+}
+
+template <typename U, typename T>
 void swap_cols(U &mat, size_t i, size_t j) {
     require_valid_indices(i, j, mat.size());
     T tmp;

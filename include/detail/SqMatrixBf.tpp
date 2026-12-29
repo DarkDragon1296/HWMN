@@ -20,11 +20,7 @@ SqMatrixBf<T> SqMatrixBf<T>::create_scalar(size_t n_, T value) {
 
 template <typename T>
 SqMatrixBf<T> SqMatrixBf<T>::create_eye(size_t n_, T identity_value) {
-    SqMatrixBf<T> mat(n_);
-    for (size_t i = 0; i < n_; i++)
-        mat[i][i] = identity_value;
-
-    return mat;
+    return operations::create_eye<SqMatrixBf<T>>(n_, identity_value);
 }
 
 template <typename T>
@@ -63,23 +59,23 @@ SqMatrixBf<T>::ProxyRow<Constness>::operator[](size_t col) const noexcept {
 
 template <typename T>
 typename SqMatrixBf<T>::template ProxyRow<false> 
-SqMatrixBf<T>::operator[](size_t row) noexcept {
+SqMatrixBf<T>::operator[](size_t row) & noexcept {
     return ProxyRow<false>(data.begin() + n * row);
 }
 
 template <typename T>
 typename SqMatrixBf<T>::template ProxyRow<true> 
-SqMatrixBf<T>::operator[](size_t row) const noexcept {
+SqMatrixBf<T>::operator[](size_t row) const & noexcept {
     return ProxyRow<true>(data.cbegin() + n * row);
 }
 
 template <typename T>
-T& SqMatrixBf<T>::at(size_t row, size_t col) {
+T& SqMatrixBf<T>::at(size_t row, size_t col) & {
     return operations::at(*this, row, col);
 }
 
 template <typename T>
-const T& SqMatrixBf<T>::at(size_t row, size_t col) const {
+const T& SqMatrixBf<T>::at(size_t row, size_t col) const & {
     return operations::at(*this, row, col);
 }
 
@@ -133,21 +129,12 @@ void SqMatrixBf<T>::operator-=(const SqMatrixBf &mat) {
 
 template <typename T>
 void SqMatrixBf<T>::operator*=(const T &value) {
-    for (size_t i = 0; i < n; i++) { 
-        for (size_t j = 0; j < n; j++) {
-            (*this)[i][j] *= value;
-        }
-    }
+    operations::scale_assign(*this, value);
 }
 
 template <typename T>
 void SqMatrixBf<T>::operator/=(const T &value) {
-    operations::require_nonzero_divisor(value);
-    for (size_t i = 0; i < n; i++) { 
-        for (size_t j = 0; j < n; j++) {
-            (*this)[i][j] /= value;
-        }
-    }
+    operations::divide_assign(*this, value);
 }
 
 template <typename T>

@@ -22,10 +22,14 @@ class SqMatrixJg final {
     static SqMatrixJg create_scalar(size_t n_, T value);
     static SqMatrixJg create_eye(size_t n_, T identity_value);
     
-    buffers::VLA<T>& operator[](size_t row) noexcept;
-    const buffers::VLA<T>& operator[](size_t row) const noexcept;
-    T& at(size_t row, size_t col);
-    const T& at(size_t row, size_t col) const;
+    buffers::VLA<T>& operator[](size_t row) & noexcept;
+    const buffers::VLA<T>& operator[](size_t row) const & noexcept;
+    buffers::VLA<T>& operator[](size_t row) && = delete;
+    const buffers::VLA<T>& operator[](size_t row) const && = delete;
+    T& at(size_t row, size_t col) &;
+    const T& at(size_t row, size_t col) const &;
+    T& at(size_t row, size_t col) && = delete;
+    const T& at(size_t row, size_t col) const && = delete;
 
     size_t size() const noexcept;
 
