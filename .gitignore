@@ -3,3 +3,5 @@ build/
 .cpp_tools.json
 compile_commands.json
 tests/build
+opencode.json
+AGENTS.md
