@@ -57,7 +57,7 @@ set(CMAKE_CXX_FLAGS_DEBUG
      -fsanitize=null,object-size,return,returns-nonnull-attribute, \
      -fsanitize=shift,signed-integer-overflow,undefined,           \
      -fsanitize=unreachable,vla-bound,vptr")
-set(CMAKE_CXX_FLAGS_RELEASE "-O3")
+set(CMAKE_CXX_FLAGS_RELEASE "-O3 -Wno-inline")
 
 add_library(matrix_core STATIC
     src/io.cpp
@@ -66,8 +66,16 @@ add_library(matrix_core STATIC
 target_include_directories(matrix_core PUBLIC "${PROJECT_SOURCE_DIR}/include")
 target_compile_features(matrix_core PUBLIC cxx_std_20)
 
-add_executable(matrices src/main.cpp)
-target_link_libraries(matrices PRIVATE matrix_core)
+find_package(benchmark REQUIRED)
+
+add_executable(matrices
+    src/main.cpp
+    src/benchmarks.cpp
+)
+target_link_libraries(matrices PRIVATE 
+    matrix_core 
+    benchmark::benchmark
+)
 
 if (BUILD_TESTS)
     add_subdirectory(tests)

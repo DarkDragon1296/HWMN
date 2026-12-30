@@ -22,7 +22,7 @@ TEST(ValidationTest, ChecksBothRepresentationsAgainstReferences) {
     auto input = io::read_input(source);
     ASSERT_TRUE(input);
     std::ostringstream errors;
-    for (const auto &algorithm : validation::algorithms) {
+    for (const auto &algorithm : validation::ALGORITHMS) {
         EXPECT_EQ(validation::validate((*input)[0], 1, algorithm, errors),
                   validation::Result::Passed) << algorithm.name;
     }
@@ -36,7 +36,7 @@ TEST(ValidationTest, RejectsPairAndReportsEachFailingMatrix) {
     auto &batch = (*input)[0];
     batch.bfs[0][0][0] = 3;
     batch.jgs[1][0][0] = 4;
-    for (const auto &algorithm : validation::algorithms) {
+    for (const auto &algorithm : validation::ALGORITHMS) {
         std::ostringstream errors;
         EXPECT_EQ(validation::validate(batch, 1, algorithm, errors),
                   validation::Result::Failed);
@@ -49,7 +49,7 @@ TEST(ValidationTest, RejectsPairAndReportsEachFailingMatrix) {
 }
 
 TEST(ValidationTest, SkipsOversizedBatchesBeforeCalculation) {
-    for (const auto &algorithm : validation::algorithms) {
+    for (const auto &algorithm : validation::ALGORITHMS) {
         io::MatrixBatch batch;
         batch.matrix_size = algorithm.max_size + 1;
         std::ostringstream errors;
