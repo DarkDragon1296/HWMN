@@ -373,6 +373,15 @@ void matrix_exception_suite() {
 
 template <typename Matrix>
 void matrix_det_suite() {
+    {
+        // Without partial pivoting the second pivot is small * small < 1e-6.
+        constexpr float small = 1.0f / 2048;
+        const Matrix matrix(3, {small, 0,     1,
+                                0,     small, 0,
+                                1,     0,     0});
+        EXPECT_FLOAT_EQ(matrix.det_bareiss(), -small);
+    }
+
     auto test_det = [](const Matrix &mat,
                        const float result) {
         EXPECT_FLOAT_EQ(mat.det_recursion(), result);

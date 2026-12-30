@@ -336,13 +336,17 @@ T det_bareiss(const U &src) {
         return T{};
 
     for (size_t k = 0; k < n - 1; k++) {
-        if (is_zero(mat[k][k])) {
+        // For floating point, pivot before a small nonzero entry can
+        // shrink subsequent minors below the zero tolerance.
+        if (std::is_floating_point_v<T> || is_zero(mat[k][k])) {
             size_t max_index = mat.max_col_elem_index(k, k);
-            if (max_index == k)
+            if (is_zero(mat[max_index][k]))
                 return T{};
 
-            mat.swap_rows(k, max_index);
-            minus = !minus;
+            if (max_index != k) {
+                mat.swap_rows(k, max_index);
+                minus = !minus;
+            }
         }
 
         for (size_t i = k + 1; i < n; i++) {
