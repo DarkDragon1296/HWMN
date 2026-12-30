@@ -14,9 +14,6 @@ cmake_minimum_required(VERSION 3.13)
 #  hence why we call it first)
 project(matrices LANGUAGES CXX)
 
-# Include paths
-include_directories(include)
-
 # Build flags
 # To switch to debug/release mode, add
 # '-DCMAKE_BUILD_TYPE=Release/Debug' to your cmake command
@@ -27,12 +24,7 @@ if ("${CMAKE_BUILD_TYPE}" STREQUAL "")
 endif()
 
 option(BUILD_TESTS "Build the test suite" OFF)
-if (BUILD_TESTS)
-    add_subdirectory(tests)
-endif()
 
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_FLAGS 
@@ -67,13 +59,13 @@ set(CMAKE_CXX_FLAGS_DEBUG
      -fsanitize=unreachable,vla-bound,vptr")
 set(CMAKE_CXX_FLAGS_RELEASE "-O3")
 
-# Executable requirements
-add_executable(${PROJECT_NAME})
+add_library(matrix_core STATIC src/io.cpp)
+target_include_directories(matrix_core PUBLIC "${PROJECT_SOURCE_DIR}/include")
+target_compile_features(matrix_core PUBLIC cxx_std_20)
 
-target_sources(
-  ${PROJECT_NAME}
+add_executable(matrices src/main.cpp)
+target_link_libraries(matrices PRIVATE matrix_core)
 
-  PRIVATE
-    src/main.cpp
-    src/io.cpp
-)
+if (BUILD_TESTS)
+    add_subdirectory(tests)
+endif()

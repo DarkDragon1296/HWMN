@@ -12,13 +12,16 @@ int main(void) {
 
     Input &input = opt_input.value();
 
-    for (auto &mat : input.jgs) {
-        auto start = std::chrono::steady_clock::now();
-        mat.det_lu();
-        auto end = std::chrono::steady_clock::now();
-        std::chrono::duration<double, std::milli> duration = end - start;
+    for (const auto &batch : input) {
+        for (const auto &matrix : batch.jgs) {
+            auto start = std::chrono::steady_clock::now();
+            matrix.det_lu();
+            auto end = std::chrono::steady_clock::now();
+            std::chrono::duration<double, std::milli> duration = end - start;
 
-        std::cout << "( [" << mat.size() << "] time = " << duration.count() << " ms )" << std::endl;
+            std::cout << "( [" << matrix.size() << "] time = "
+                      << duration.count() << " ms )" << std::endl;
+        }
     }
 
 

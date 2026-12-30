@@ -1,24 +1,11 @@
-cmake_minimum_required(VERSION 3.10)
-project(test LANGUAGES CXX)
-
-include_directories(../include)
-
-set(CMAKE_CXX_STANDARD 20)
-
-add_executable(${PROJECT_NAME})
-
-target_sources(
-    ${PROJECT_NAME}
-
-    PRIVATE
-        vla_test.cpp
-        matrix_test.cpp
+add_executable(test
+    vla_test.cpp
+    matrix_test.cpp
+    io_test.cpp
 )
 
-target_link_libraries(
-    ${PROJECT_NAME}
-
-    PRIVATE
-        gtest
-        gtest_main
+target_link_libraries(test PRIVATE 
+    matrix_core 
+    gtest 
+    gtest_main
 )
