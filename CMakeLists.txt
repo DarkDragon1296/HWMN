@@ -59,7 +59,10 @@ set(CMAKE_CXX_FLAGS_DEBUG
      -fsanitize=unreachable,vla-bound,vptr")
 set(CMAKE_CXX_FLAGS_RELEASE "-O3")
 
-add_library(matrix_core STATIC src/io.cpp)
+add_library(matrix_core STATIC
+    src/io.cpp
+    src/validation.cpp
+)
 target_include_directories(matrix_core PUBLIC "${PROJECT_SOURCE_DIR}/include")
 target_compile_features(matrix_core PUBLIC cxx_std_20)
 
