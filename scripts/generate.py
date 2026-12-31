@@ -1,8 +1,8 @@
 """
-Write dense matrix batches to stdout.
+Generate reproducible dense matrices with known determinants (+1 or -1).
 
-Format: batch count, then for each batch a line "dimension count dense",
-followed by each determinant on its own line and the corresponding matrix rows.
+Output to stdout: batch count, then for each batch "dimension count dense",
+followed by each determinant and the corresponding matrix rows.
 """
 
 import argparse
@@ -35,11 +35,19 @@ def generate_matrix(n, rng):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed", type=int, default=149, help="random seed (default: 149)")
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Examples:
+  python3 scripts/generate.py --batch 16 50 > dense.txt
+  python3 scripts/generate.py --seed 149 --batch 32 100 --batch 64 50 > large.txt
+
+Requires NumPy. Use the same seed and batch order to reproduce a dataset.""",
+    )
+    parser.add_argument("--seed", type=int, default=149, help="nonnegative random seed (default: 149)")
     parser.add_argument(
         "--batch", type=int, nargs=2, action="append", metavar=("DIMENSION", "COUNT"),
-        help="repeat for multiple batches (default: 4 10, 8 10, 16 10)",
+        help="generate COUNT matrices of size DIMENSION × DIMENSION; both must be "
+             "positive. Repeat for more batches (default: 4 10, 8 10, 16 10)",
     )
     args = parser.parse_args()
     batches = args.batch or [(4, 10), (8, 10), (16, 10)]

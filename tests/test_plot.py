@@ -2,7 +2,7 @@
 
 import unittest
 
-from scripts.plot import collect, summarize
+from scripts.plot import collect, spread, summarize
 
 
 class PlotTest(unittest.TestCase):
@@ -10,13 +10,34 @@ class PlotTest(unittest.TestCase):
         name = "LU/Bf/dense/16/batch_1"
         rows = [{"name": name, "seconds_per_det": t} for t in (1, 2, 9)]
         rows.append({"run_name": name, "aggregate_name": "mean", "seconds_per_det": 4})
-        self.assertEqual(collect(rows, "dense"), {("LU", 16, 1, "Bf"): 2})
+        timings, _, bars = summarize(collect(rows, "dense"))
+        self.assertEqual(timings, {("LU", "Bf", 16): 2})
+        self.assertAlmostEqual(bars["LU", "Bf", 16][0], 19 ** 0.5)
 
     def test_aggregate_only_output(self):
         rows = [{"name": "Gauss/Jg/dense/8/batch_2_median",
                  "run_name": "Gauss/Jg/dense/8/batch_2",
                  "aggregate_name": "median", "seconds_per_det": 0.001}]
-        self.assertEqual(collect(rows, "dense"), {("Gauss", 8, 2, "Jg"): 0.001})
+        rows.append({"run_name": "Gauss/Jg/dense/8/batch_2",
+                     "aggregate_name": "stddev", "seconds_per_det": 0.0001})
+        timings, _, bars = summarize(collect(rows, "dense"))
+        self.assertEqual(timings, {("Gauss", "Jg", 8): 0.001})
+        self.assertEqual(bars["Gauss", "Jg", 8], (0.0001, 0.0001))
+
+    def test_spread_modes(self):
+        self.assertEqual(spread([1, 2, 3], "stddev"), (1, 1))
+        self.assertEqual(spread([1, 2, 6], "iqr"), (0.5, 2))
+        self.assertEqual(spread([1, 2, 6], "minmax"), (1, 4))
+        self.assertIsNone(spread([1, 2, 6], "none"))
+        self.assertIsNone(spread([1], "stddev"))
+
+    def test_filters_before_summarizing(self):
+        rows = [{"name": f"{algo}/{layout}/dense/8/batch_1", "seconds_per_det": 1}
+                for algo in ("LU", "Gauss") for layout in ("Bf", "Jg")]
+        timings, ratios, bars = summarize(collect(rows, "dense", ["LU"], ["Jg"]))
+        self.assertEqual(timings, {("LU", "Jg", 8): 1})
+        self.assertEqual(ratios, {})
+        self.assertEqual(bars, {})
 
     def test_failed_or_unmatched_batches_do_not_contribute_to_speedup(self):
         rows = [
@@ -27,5 +48,5 @@ class PlotTest(unittest.TestCase):
             {"name": "LU/Jg/dense/16/batch_3", "seconds_per_det": 1},
             {"name": "LU/Bf/other/16/batch_3", "seconds_per_det": 5},
         ]
-        _, ratios = summarize(collect(rows, "dense"))
+        _, ratios, _ = summarize(collect(rows, "dense"))
         self.assertEqual(ratios, {("LU", 16): 3})
