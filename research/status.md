@@ -1,9 +1,10 @@
-# Awaiting Step 0 review
+# Step 0 approved — awaiting Step 1 results review
 
 Completed 2026-12-31: migration, input comparison, Release tests and paired
 validation, timing audit, figures and [report](experiments/00-audit.md).
-No algorithm changes, fresh timing campaign or Step 1 analysis.
+No algorithm changes or fresh timing campaign.
 
-Decision requested: retain the historical baseline and approve selected
-[repeats](audit/reruns.md), or proceed with the flagged cases treated as
-exploratory. No new experiment is authorized by this status file.
+Completed the [Step 1 historical analysis](experiments/01-dense-small.md)
+under the [approved plan](01-dense-small.md). The [repeats](audit/reruns.md)
+remain on hold. Review the unresolved Jg Bareiss/LU ranking at 8 before
+deciding whether to repeat it. Step 2 has not started.

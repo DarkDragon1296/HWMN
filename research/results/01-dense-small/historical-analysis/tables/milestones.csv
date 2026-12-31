@@ -1,0 +1,5 @@
+layout,exclude_bareiss_at_8,fastest_at_8,recursion_over_best_at_8,first_10x,first_100x
+Bf,False,Bareiss,9921.64252788248,4,6
+Bf,True,LU,7446.226491688895,4,6
+Jg,False,Bareiss,9937.637145707922,4,6
+Jg,True,LU,9818.243799019947,4,6

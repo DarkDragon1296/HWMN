@@ -1,6 +1,6 @@
 # Step 0 — Experimental integrity and reproducibility
 
-**Status: Completed, awaiting review.** See [current status](status.md) and [audit report](experiments/00-audit.md).
+**Status: Approved.** See [current status](status.md) and [audit report](experiments/00-audit.md).
 
 This document is the procedure for the first research checkpoint. All paths,
 commands, checks, and deliverables below are proposed. No audit results are

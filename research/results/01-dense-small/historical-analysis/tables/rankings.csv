@@ -1,0 +1,15 @@
+n,layout,elimination_order,overlaps,recursion_over_best
+2,Bf,Bareiss < Gauss < LU,,2.1004951476517033
+3,Bf,Bareiss < LU < Gauss,LU/Gauss,5.225658976492504
+4,Bf,Bareiss < Gauss < LU,Gauss/LU,15.628749796990515
+5,Bf,Bareiss < Gauss < LU,,62.672742433704094
+6,Bf,Bareiss < LU < Gauss,,319.4054571278425
+7,Bf,Bareiss < LU < Gauss,LU/Gauss,1661.2008269489115
+8,Bf,Bareiss < LU < Gauss,LU/Gauss,9921.64252788248
+2,Jg,Bareiss < LU < Gauss,LU/Gauss,2.4404663228246406
+3,Jg,Bareiss < LU < Gauss,,7.06816340717832
+4,Jg,Bareiss < Gauss < LU,,24.830041206303104
+5,Jg,Bareiss < Gauss < LU,Gauss/LU,84.85703734654359
+6,Jg,Bareiss < Gauss < LU,,399.1534646537548
+7,Jg,Bareiss < LU < Gauss,LU/Gauss,1913.5694289761855
+8,Jg,Bareiss < LU < Gauss,Bareiss/LU,9937.637145707922

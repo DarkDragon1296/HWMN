@@ -6,6 +6,9 @@ rows (`SqMatrixJg<double>`) affect determinant calculation on the same inputs?
 **[Step 0 report](experiments/00-audit.md)** · [Status](status.md) ·
 [Procedure](00-experimental-integrity.md) · [Hypotheses](hypotheses.md)
 
+**Current review:** [Step 1 — Small dense matrices](experiments/01-dense-small.md)
+· [Approved plan](01-dense-small.md)
+
 - [Datasets and generation commands](datasets.md) · [Inventory](audit/inventory.csv)
 - [Environment and source evidence](environment.md) · [Methodology](methodology.md)
 - [Execution record and logs](audit/commands.md) · [Proposed repeats](audit/reruns.md)

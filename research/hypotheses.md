@@ -1,7 +1,8 @@
 # Exploratory hypotheses
 
-These questions reflect earlier observations. Step 0 assesses data quality;
-all hypotheses remain open. Use independent runs for confirmation.
+These questions reflect earlier observations. [Step 1](experiments/01-dense-small.md)
+supports H1 for the historical small dense run. H3 and H5 still need isolated
+measurements. Use independent runs for confirmation.
 
 | ID | Prediction | Evidence to seek |
 |---|---|---|
