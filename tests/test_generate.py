@@ -4,7 +4,6 @@ import numpy as np
 
 from scripts.generate import FAMILIES, generate_matrix
 
-
 def pivot_count(matrix):
     """Count swaps during Gaussian elimination with partial pivoting."""
     a = matrix.copy()

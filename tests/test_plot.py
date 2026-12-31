@@ -2,10 +2,24 @@
 
 import unittest
 
-from scripts.plot import collect, select_family, spread, summarize
+from scripts.plot import collect, dimension_axis, select_family, spread, summarize
 
 
 class PlotTest(unittest.TestCase):
+    def test_numeric_axes_keep_dimensions(self):
+        sizes = [63, 64, 65, 256]
+        for scale in ("linear", "log"):
+            self.assertEqual(dimension_axis(sizes, scale), (sizes, []))
+
+    def test_categorical_spacing(self):
+        self.assertEqual(dimension_axis([63, 64, 65, 256], "categorical"),
+                         ([0, 1, 2, 3], []))
+
+    def test_grouped_spacing_with_missing_center(self):
+        sizes = [63, 64, 65, 127, 129, 255, 256, 257]
+        self.assertEqual(dimension_axis(sizes, "grouped"),
+                         ([0, 1, 2, 4, 5, 7, 8, 9], [3, 5]))
+
     def test_selects_single_family_and_requires_choice_for_mixed_results(self):
         rows = [{"name": "LU/Bf/no_swap/8/batch_1", "seconds_per_det": 2}]
         self.assertEqual(select_family(rows, None), "no_swap")
