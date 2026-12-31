@@ -1,6 +1,8 @@
-# Proposed repeats — awaiting review
+# Step 0 repeat proposal — approved with a Step 1 amendment
 
-Retain the raw baseline. No repeat below has run. Use the existing seed-149
+The approved Step 1.5 campaign adds LU at dimensions 2–8 to priority 4,
+bringing the total to 40 pairs. The table preserves the original estimate.
+Retain the raw baseline. Use the existing seed-149
 inputs, both layouts for every listed case, the verified Release build,
 15 repetitions, 0.5 s minimum time and three independent launches per file.
 Use a benchmark filter for timing; full validation still occurs per launch.

@@ -1,5 +1,9 @@
 # Step 1 — Small dense matrices
 
+> **Follow-up:** [Step 1.5](01-5-confirmation.md) confirmed the layout ordering
+> but changed the small-dense Bareiss/LU ranking. This report preserves the
+> historical run.
+
 **Bf had the lower median in all 28 layout comparisons.** Choosing the
 algorithm mattered even more by dimension 4: on either layout, recursion
 already cost over ten times as much as the fastest elimination method.
@@ -151,4 +155,4 @@ the main analysis. [Sensitivity table](../results/01-dense-small/historical-anal
   Isolating minor construction would provide stronger evidence.
 
 This is one seed and one launch. No repeat was included in this analysis.
-**Awaiting review before Step 2.**
+**Approved.** See the follow-up above for the separate confirmation runs.
