@@ -1,0 +1,5 @@
+cache 64 eligible, 1650 checks, Counter({'low': 37, 'moderate': 16, 'repeat': 7, 'inspect': 4}) overlap 2
+dense_large 76 eligible, 6082 checks, Counter({'low': 74, 'repeat': 1, 'moderate': 1}) overlap 0
+dense_small 56 eligible, 11000 checks, Counter({'low': 46, 'moderate': 8, 'repeat': 1, 'inspect': 1}) overlap 0
+pivoting 102 eligible, 5190 checks, Counter({'low': 82, 'moderate': 13, 'inspect': 4, 'repeat': 3}) overlap 0
+structured 114 eligible, 5316 checks, Counter({'low': 85, 'moderate': 15, 'inspect': 11, 'repeat': 3}) overlap 0

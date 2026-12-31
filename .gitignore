@@ -4,6 +4,7 @@ build-release/
 .cpp_tools.json
 compile_commands.json
 tests/__pycache__
+research/datasets
 scripts/__pycache__
 opencode.json
 AGENTS.md

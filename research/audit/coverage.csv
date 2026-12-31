@@ -1,0 +1,577 @@
+dataset,case,batch_size,limit,eligible,repetitions,validation,partner,disposition,reason
+cache,Recursion/Bf/no_swap/63/batch_1,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/63/batch_1,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/63/batch_1,50,256,True,7,registered,present,accepted,checks passed
+cache,Bareiss/Jg/no_swap/63/batch_1,50,256,True,7,registered,present,accepted,checks passed
+cache,Gauss/Bf/no_swap/63/batch_1,50,1024,True,7,registered,present,accepted,checks passed
+cache,Gauss/Jg/no_swap/63/batch_1,50,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Bf/no_swap/63/batch_1,50,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,LU/Jg/no_swap/63/batch_1,50,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,Recursion/Bf/no_swap/64/batch_2,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/64/batch_2,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/64/batch_2,50,256,True,7,registered,present,accepted,checks passed
+cache,Bareiss/Jg/no_swap/64/batch_2,50,256,True,7,registered,present,accepted,checks passed
+cache,Gauss/Bf/no_swap/64/batch_2,50,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,Gauss/Jg/no_swap/64/batch_2,50,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,LU/Bf/no_swap/64/batch_2,50,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,LU/Jg/no_swap/64/batch_2,50,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,Recursion/Bf/no_swap/65/batch_3,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/65/batch_3,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/65/batch_3,50,256,True,7,registered,present,accepted,checks passed
+cache,Bareiss/Jg/no_swap/65/batch_3,50,256,True,7,registered,present,accepted,checks passed
+cache,Gauss/Bf/no_swap/65/batch_3,50,1024,True,7,registered,present,accepted,checks passed
+cache,Gauss/Jg/no_swap/65/batch_3,50,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Bf/no_swap/65/batch_3,50,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,LU/Jg/no_swap/65/batch_3,50,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,Recursion/Bf/no_swap/127/batch_4,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/127/batch_4,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/127/batch_4,25,256,True,7,registered,present,accepted,checks passed
+cache,Bareiss/Jg/no_swap/127/batch_4,25,256,True,7,registered,present,accepted,checks passed
+cache,Gauss/Bf/no_swap/127/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+cache,Gauss/Jg/no_swap/127/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Bf/no_swap/127/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Jg/no_swap/127/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+cache,Recursion/Bf/no_swap/128/batch_5,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/128/batch_5,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/128/batch_5,25,256,True,7,registered,present,accepted,checks passed
+cache,Bareiss/Jg/no_swap/128/batch_5,25,256,True,7,registered,present,accepted,checks passed
+cache,Gauss/Bf/no_swap/128/batch_5,25,1024,True,7,registered,present,accepted,checks passed
+cache,Gauss/Jg/no_swap/128/batch_5,25,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Bf/no_swap/128/batch_5,25,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,LU/Jg/no_swap/128/batch_5,25,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,Recursion/Bf/no_swap/129/batch_6,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/129/batch_6,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/129/batch_6,25,256,True,7,registered,present,accepted,checks passed
+cache,Bareiss/Jg/no_swap/129/batch_6,25,256,True,7,registered,present,accepted,checks passed
+cache,Gauss/Bf/no_swap/129/batch_6,25,1024,True,7,registered,present,accepted,checks passed
+cache,Gauss/Jg/no_swap/129/batch_6,25,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Bf/no_swap/129/batch_6,25,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Jg/no_swap/129/batch_6,25,1024,True,7,registered,present,accepted,checks passed
+cache,Recursion/Bf/no_swap/255/batch_7,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/255/batch_7,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/255/batch_7,15,256,True,7,registered,present,accepted,checks passed
+cache,Bareiss/Jg/no_swap/255/batch_7,15,256,True,7,registered,present,accepted,checks passed
+cache,Gauss/Bf/no_swap/255/batch_7,15,1024,True,7,registered,present,accepted,checks passed
+cache,Gauss/Jg/no_swap/255/batch_7,15,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Bf/no_swap/255/batch_7,15,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Jg/no_swap/255/batch_7,15,1024,True,7,registered,present,accepted,checks passed
+cache,Recursion/Bf/no_swap/256/batch_8,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/256/batch_8,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/256/batch_8,15,256,True,7,registered,present,accepted,checks passed
+cache,Bareiss/Jg/no_swap/256/batch_8,15,256,True,7,registered,present,accepted,checks passed
+cache,Gauss/Bf/no_swap/256/batch_8,15,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,Gauss/Jg/no_swap/256/batch_8,15,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,LU/Bf/no_swap/256/batch_8,15,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Jg/no_swap/256/batch_8,15,1024,True,7,registered,present,accepted,checks passed
+cache,Recursion/Bf/no_swap/257/batch_9,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/257/batch_9,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/257/batch_9,15,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Jg/no_swap/257/batch_9,15,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Gauss/Bf/no_swap/257/batch_9,15,1024,True,7,registered,present,accepted,checks passed
+cache,Gauss/Jg/no_swap/257/batch_9,15,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Bf/no_swap/257/batch_9,15,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Jg/no_swap/257/batch_9,15,1024,True,7,registered,present,accepted,checks passed
+cache,Recursion/Bf/no_swap/511/batch_10,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/511/batch_10,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/511/batch_10,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Jg/no_swap/511/batch_10,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Gauss/Bf/no_swap/511/batch_10,5,1024,True,7,registered,present,accepted,checks passed
+cache,Gauss/Jg/no_swap/511/batch_10,5,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Bf/no_swap/511/batch_10,5,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Jg/no_swap/511/batch_10,5,1024,True,7,registered,present,accepted,checks passed
+cache,Recursion/Bf/no_swap/512/batch_11,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/512/batch_11,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/512/batch_11,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Jg/no_swap/512/batch_11,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Gauss/Bf/no_swap/512/batch_11,5,1024,True,7,registered,present,accepted,checks passed
+cache,Gauss/Jg/no_swap/512/batch_11,5,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Bf/no_swap/512/batch_11,5,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Jg/no_swap/512/batch_11,5,1024,True,7,registered,present,accepted,checks passed
+cache,Recursion/Bf/no_swap/513/batch_12,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Recursion/Jg/no_swap/513/batch_12,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Bf/no_swap/513/batch_12,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Bareiss/Jg/no_swap/513/batch_12,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+cache,Gauss/Bf/no_swap/513/batch_12,5,1024,True,7,registered,present,accepted,checks passed
+cache,Gauss/Jg/no_swap/513/batch_12,5,1024,True,7,registered,present,accepted,checks passed
+cache,LU/Bf/no_swap/513/batch_12,5,1024,True,7,registered,present,repeat,pair CV > 10%
+cache,LU/Jg/no_swap/513/batch_12,5,1024,True,7,registered,present,repeat,pair CV > 10%
+dense_large,Recursion/Bf/dense/12/batch_1,200,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/12/batch_1,200,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/12/batch_1,200,256,True,7,registered,present,accepted,checks passed
+dense_large,Bareiss/Jg/dense/12/batch_1,200,256,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Bf/dense/12/batch_1,200,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/12/batch_1,200,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/12/batch_1,200,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/12/batch_1,200,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/16/batch_2,200,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/16/batch_2,200,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/16/batch_2,200,256,True,7,registered,present,accepted,checks passed
+dense_large,Bareiss/Jg/dense/16/batch_2,200,256,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Bf/dense/16/batch_2,200,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/16/batch_2,200,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/16/batch_2,200,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/16/batch_2,200,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/24/batch_3,150,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/24/batch_3,150,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/24/batch_3,150,256,True,7,registered,present,accepted,checks passed
+dense_large,Bareiss/Jg/dense/24/batch_3,150,256,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Bf/dense/24/batch_3,150,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/24/batch_3,150,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/24/batch_3,150,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/24/batch_3,150,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/32/batch_4,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/32/batch_4,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/32/batch_4,100,256,True,7,registered,present,accepted,checks passed
+dense_large,Bareiss/Jg/dense/32/batch_4,100,256,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Bf/dense/32/batch_4,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/32/batch_4,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/32/batch_4,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/32/batch_4,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/48/batch_5,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/48/batch_5,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/48/batch_5,100,256,True,7,registered,present,accepted,checks passed
+dense_large,Bareiss/Jg/dense/48/batch_5,100,256,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Bf/dense/48/batch_5,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/48/batch_5,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/48/batch_5,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/48/batch_5,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/64/batch_6,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/64/batch_6,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/64/batch_6,100,256,True,7,registered,present,accepted,checks passed
+dense_large,Bareiss/Jg/dense/64/batch_6,100,256,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Bf/dense/64/batch_6,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/64/batch_6,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/64/batch_6,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/64/batch_6,100,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/96/batch_7,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/96/batch_7,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/96/batch_7,50,256,True,7,registered,present,accepted,checks passed
+dense_large,Bareiss/Jg/dense/96/batch_7,50,256,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Bf/dense/96/batch_7,50,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/96/batch_7,50,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/96/batch_7,50,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/96/batch_7,50,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/128/batch_8,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/128/batch_8,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/128/batch_8,50,256,True,7,registered,present,accepted,checks passed
+dense_large,Bareiss/Jg/dense/128/batch_8,50,256,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Bf/dense/128/batch_8,50,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/128/batch_8,50,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/128/batch_8,50,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/128/batch_8,50,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/192/batch_9,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/192/batch_9,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/192/batch_9,25,256,True,7,registered,present,accepted,checks passed
+dense_large,Bareiss/Jg/dense/192/batch_9,25,256,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Bf/dense/192/batch_9,25,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/192/batch_9,25,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/192/batch_9,25,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/192/batch_9,25,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/256/batch_10,20,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/256/batch_10,20,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/256/batch_10,20,256,True,7,registered,present,accepted,checks passed
+dense_large,Bareiss/Jg/dense/256/batch_10,20,256,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Bf/dense/256/batch_10,20,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/256/batch_10,20,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/256/batch_10,20,1024,True,7,registered,present,repeat,pair CV > 10%
+dense_large,LU/Jg/dense/256/batch_10,20,1024,True,7,registered,present,repeat,pair CV > 10%
+dense_large,Recursion/Bf/dense/384/batch_11,10,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/384/batch_11,10,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/384/batch_11,10,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Jg/dense/384/batch_11,10,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Gauss/Bf/dense/384/batch_11,10,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/384/batch_11,10,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/384/batch_11,10,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/384/batch_11,10,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/512/batch_12,10,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/512/batch_12,10,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/512/batch_12,10,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Jg/dense/512/batch_12,10,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Gauss/Bf/dense/512/batch_12,10,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/512/batch_12,10,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/512/batch_12,10,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/512/batch_12,10,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/768/batch_13,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/768/batch_13,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/768/batch_13,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Jg/dense/768/batch_13,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Gauss/Bf/dense/768/batch_13,5,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/768/batch_13,5,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/768/batch_13,5,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/768/batch_13,5,1024,True,7,registered,present,accepted,checks passed
+dense_large,Recursion/Bf/dense/1024/batch_14,3,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Recursion/Jg/dense/1024/batch_14,3,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Bf/dense/1024/batch_14,3,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Bareiss/Jg/dense/1024/batch_14,3,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+dense_large,Gauss/Bf/dense/1024/batch_14,3,1024,True,7,registered,present,accepted,checks passed
+dense_large,Gauss/Jg/dense/1024/batch_14,3,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Bf/dense/1024/batch_14,3,1024,True,7,registered,present,accepted,checks passed
+dense_large,LU/Jg/dense/1024/batch_14,3,1024,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Bf/dense/2/batch_1,500,8,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Jg/dense/2/batch_1,500,8,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Bf/dense/2/batch_1,500,256,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Jg/dense/2/batch_1,500,256,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Bf/dense/2/batch_1,500,1024,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Jg/dense/2/batch_1,500,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Bf/dense/2/batch_1,500,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Jg/dense/2/batch_1,500,1024,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Bf/dense/3/batch_2,500,8,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Jg/dense/3/batch_2,500,8,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Bf/dense/3/batch_2,500,256,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Jg/dense/3/batch_2,500,256,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Bf/dense/3/batch_2,500,1024,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Jg/dense/3/batch_2,500,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Bf/dense/3/batch_2,500,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Jg/dense/3/batch_2,500,1024,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Bf/dense/4/batch_3,200,8,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Jg/dense/4/batch_3,200,8,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Bf/dense/4/batch_3,200,256,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Jg/dense/4/batch_3,200,256,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Bf/dense/4/batch_3,200,1024,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Jg/dense/4/batch_3,200,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Bf/dense/4/batch_3,200,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Jg/dense/4/batch_3,200,1024,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Bf/dense/5/batch_4,100,8,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Jg/dense/5/batch_4,100,8,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Bf/dense/5/batch_4,100,256,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Jg/dense/5/batch_4,100,256,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Bf/dense/5/batch_4,100,1024,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Jg/dense/5/batch_4,100,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Bf/dense/5/batch_4,100,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Jg/dense/5/batch_4,100,1024,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Bf/dense/6/batch_5,50,8,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Jg/dense/6/batch_5,50,8,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Bf/dense/6/batch_5,50,256,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Jg/dense/6/batch_5,50,256,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Bf/dense/6/batch_5,50,1024,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Jg/dense/6/batch_5,50,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Bf/dense/6/batch_5,50,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Jg/dense/6/batch_5,50,1024,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Bf/dense/7/batch_6,20,8,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Jg/dense/7/batch_6,20,8,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Bf/dense/7/batch_6,20,256,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Jg/dense/7/batch_6,20,256,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Bf/dense/7/batch_6,20,1024,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Jg/dense/7/batch_6,20,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Bf/dense/7/batch_6,20,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Jg/dense/7/batch_6,20,1024,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Bf/dense/8/batch_7,5,8,True,7,registered,present,accepted,checks passed
+dense_small,Recursion/Jg/dense/8/batch_7,5,8,True,7,registered,present,accepted,checks passed
+dense_small,Bareiss/Bf/dense/8/batch_7,5,256,True,7,registered,present,repeat,pair CV > 10%
+dense_small,Bareiss/Jg/dense/8/batch_7,5,256,True,7,registered,present,repeat,pair CV > 10%
+dense_small,Gauss/Bf/dense/8/batch_7,5,1024,True,7,registered,present,accepted,checks passed
+dense_small,Gauss/Jg/dense/8/batch_7,5,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Bf/dense/8/batch_7,5,1024,True,7,registered,present,accepted,checks passed
+dense_small,LU/Jg/dense/8/batch_7,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/no_swap/16/batch_1,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/no_swap/16/batch_1,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/no_swap/16/batch_1,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/no_swap/16/batch_1,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/no_swap/16/batch_1,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/no_swap/16/batch_1,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/no_swap/16/batch_1,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/no_swap/16/batch_1,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/no_swap/32/batch_2,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/no_swap/32/batch_2,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/no_swap/32/batch_2,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/no_swap/32/batch_2,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/no_swap/32/batch_2,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/no_swap/32/batch_2,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/no_swap/32/batch_2,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/no_swap/32/batch_2,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/no_swap/64/batch_3,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/no_swap/64/batch_3,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/no_swap/64/batch_3,50,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/no_swap/64/batch_3,50,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/no_swap/64/batch_3,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/no_swap/64/batch_3,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/no_swap/64/batch_3,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/no_swap/64/batch_3,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/no_swap/128/batch_4,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/no_swap/128/batch_4,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/no_swap/128/batch_4,25,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/no_swap/128/batch_4,25,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/no_swap/128/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/no_swap/128/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/no_swap/128/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/no_swap/128/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/no_swap/256/batch_5,10,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/no_swap/256/batch_5,10,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/no_swap/256/batch_5,10,256,True,7,registered,present,repeat,pair CV > 10%
+pivoting,Bareiss/Jg/no_swap/256/batch_5,10,256,True,7,registered,present,repeat,pair CV > 10%
+pivoting,Gauss/Bf/no_swap/256/batch_5,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/no_swap/256/batch_5,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/no_swap/256/batch_5,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/no_swap/256/batch_5,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/no_swap/512/batch_6,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/no_swap/512/batch_6,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/no_swap/512/batch_6,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Jg/no_swap/512/batch_6,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Gauss/Bf/no_swap/512/batch_6,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/no_swap/512/batch_6,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/no_swap/512/batch_6,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/no_swap/512/batch_6,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/dense/16/batch_7,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/dense/16/batch_7,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/dense/16/batch_7,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/dense/16/batch_7,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/dense/16/batch_7,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/dense/16/batch_7,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/dense/16/batch_7,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/dense/16/batch_7,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/dense/32/batch_8,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/dense/32/batch_8,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/dense/32/batch_8,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/dense/32/batch_8,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/dense/32/batch_8,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/dense/32/batch_8,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/dense/32/batch_8,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/dense/32/batch_8,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/dense/64/batch_9,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/dense/64/batch_9,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/dense/64/batch_9,50,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/dense/64/batch_9,50,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/dense/64/batch_9,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/dense/64/batch_9,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/dense/64/batch_9,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/dense/64/batch_9,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/dense/128/batch_10,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/dense/128/batch_10,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/dense/128/batch_10,25,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/dense/128/batch_10,25,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/dense/128/batch_10,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/dense/128/batch_10,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/dense/128/batch_10,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/dense/128/batch_10,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/dense/256/batch_11,10,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/dense/256/batch_11,10,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/dense/256/batch_11,10,256,True,7,registered,present,repeat,pair CV > 10%
+pivoting,Bareiss/Jg/dense/256/batch_11,10,256,True,7,registered,present,repeat,pair CV > 10%
+pivoting,Gauss/Bf/dense/256/batch_11,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/dense/256/batch_11,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/dense/256/batch_11,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/dense/256/batch_11,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/dense/512/batch_12,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/dense/512/batch_12,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/dense/512/batch_12,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Jg/dense/512/batch_12,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Gauss/Bf/dense/512/batch_12,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/dense/512/batch_12,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/dense/512/batch_12,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/dense/512/batch_12,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/max_swap/16/batch_13,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/max_swap/16/batch_13,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/max_swap/16/batch_13,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/max_swap/16/batch_13,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/max_swap/16/batch_13,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/max_swap/16/batch_13,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/max_swap/16/batch_13,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/max_swap/16/batch_13,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/max_swap/32/batch_14,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/max_swap/32/batch_14,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/max_swap/32/batch_14,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/max_swap/32/batch_14,100,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/max_swap/32/batch_14,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/max_swap/32/batch_14,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/max_swap/32/batch_14,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/max_swap/32/batch_14,100,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/max_swap/64/batch_15,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/max_swap/64/batch_15,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/max_swap/64/batch_15,50,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/max_swap/64/batch_15,50,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/max_swap/64/batch_15,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/max_swap/64/batch_15,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/max_swap/64/batch_15,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/max_swap/64/batch_15,50,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/max_swap/128/batch_16,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/max_swap/128/batch_16,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/max_swap/128/batch_16,25,256,True,7,registered,present,accepted,checks passed
+pivoting,Bareiss/Jg/max_swap/128/batch_16,25,256,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Bf/max_swap/128/batch_16,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/max_swap/128/batch_16,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/max_swap/128/batch_16,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/max_swap/128/batch_16,25,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/max_swap/256/batch_17,10,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/max_swap/256/batch_17,10,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/max_swap/256/batch_17,10,256,True,7,registered,present,repeat,pair CV > 10%
+pivoting,Bareiss/Jg/max_swap/256/batch_17,10,256,True,7,registered,present,repeat,pair CV > 10%
+pivoting,Gauss/Bf/max_swap/256/batch_17,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/max_swap/256/batch_17,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/max_swap/256/batch_17,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/max_swap/256/batch_17,10,1024,True,7,registered,present,accepted,checks passed
+pivoting,Recursion/Bf/max_swap/512/batch_18,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Recursion/Jg/max_swap/512/batch_18,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Bf/max_swap/512/batch_18,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Bareiss/Jg/max_swap/512/batch_18,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+pivoting,Gauss/Bf/max_swap/512/batch_18,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,Gauss/Jg/max_swap/512/batch_18,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Bf/max_swap/512/batch_18,5,1024,True,7,registered,present,accepted,checks passed
+pivoting,LU/Jg/max_swap/512/batch_18,5,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/triangular/16/batch_1,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/triangular/16/batch_1,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/triangular/16/batch_1,100,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/triangular/16/batch_1,100,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/triangular/16/batch_1,100,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/triangular/16/batch_1,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/triangular/16/batch_1,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/triangular/16/batch_1,100,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/triangular/32/batch_2,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/triangular/32/batch_2,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/triangular/32/batch_2,100,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/triangular/32/batch_2,100,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/triangular/32/batch_2,100,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/triangular/32/batch_2,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/triangular/32/batch_2,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/triangular/32/batch_2,100,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/triangular/64/batch_3,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/triangular/64/batch_3,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/triangular/64/batch_3,50,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/triangular/64/batch_3,50,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/triangular/64/batch_3,50,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/triangular/64/batch_3,50,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/triangular/64/batch_3,50,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/triangular/64/batch_3,50,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/triangular/128/batch_4,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/triangular/128/batch_4,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/triangular/128/batch_4,25,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/triangular/128/batch_4,25,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/triangular/128/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/triangular/128/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/triangular/128/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/triangular/128/batch_4,25,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/triangular/256/batch_5,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/triangular/256/batch_5,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/triangular/256/batch_5,15,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/triangular/256/batch_5,15,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/triangular/256/batch_5,15,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/triangular/256/batch_5,15,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/triangular/256/batch_5,15,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/triangular/256/batch_5,15,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/triangular/512/batch_6,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/triangular/512/batch_6,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/triangular/512/batch_6,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Jg/triangular/512/batch_6,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Gauss/Bf/triangular/512/batch_6,5,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/triangular/512/batch_6,5,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/triangular/512/batch_6,5,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/triangular/512/batch_6,5,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/triangular/1024/batch_7,3,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/triangular/1024/batch_7,3,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/triangular/1024/batch_7,3,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Jg/triangular/1024/batch_7,3,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Gauss/Bf/triangular/1024/batch_7,3,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/triangular/1024/batch_7,3,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/triangular/1024/batch_7,3,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/triangular/1024/batch_7,3,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/sparse/16/batch_8,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/sparse/16/batch_8,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/sparse/16/batch_8,100,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/sparse/16/batch_8,100,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/sparse/16/batch_8,100,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/sparse/16/batch_8,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/sparse/16/batch_8,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/sparse/16/batch_8,100,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/sparse/32/batch_9,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/sparse/32/batch_9,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/sparse/32/batch_9,100,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/sparse/32/batch_9,100,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/sparse/32/batch_9,100,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/sparse/32/batch_9,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/sparse/32/batch_9,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/sparse/32/batch_9,100,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/sparse/64/batch_10,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/sparse/64/batch_10,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/sparse/64/batch_10,50,256,True,7,registered,present,repeat,pair CV > 10%
+structured,Bareiss/Jg/sparse/64/batch_10,50,256,True,7,registered,present,repeat,pair CV > 10%
+structured,Gauss/Bf/sparse/64/batch_10,50,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/sparse/64/batch_10,50,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/sparse/64/batch_10,50,1024,True,7,registered,present,repeat,pair CV > 10%
+structured,LU/Jg/sparse/64/batch_10,50,1024,True,7,registered,present,repeat,pair CV > 10%
+structured,Recursion/Bf/sparse/128/batch_11,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/sparse/128/batch_11,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/sparse/128/batch_11,25,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/sparse/128/batch_11,25,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/sparse/128/batch_11,25,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/sparse/128/batch_11,25,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/sparse/128/batch_11,25,1024,True,7,registered,present,repeat,pair CV > 10%
+structured,LU/Jg/sparse/128/batch_11,25,1024,True,7,registered,present,repeat,pair CV > 10%
+structured,Recursion/Bf/sparse/256/batch_12,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/sparse/256/batch_12,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/sparse/256/batch_12,15,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/sparse/256/batch_12,15,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/sparse/256/batch_12,15,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/sparse/256/batch_12,15,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/sparse/256/batch_12,15,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/sparse/256/batch_12,15,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/sparse/512/batch_13,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/sparse/512/batch_13,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/sparse/512/batch_13,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Jg/sparse/512/batch_13,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Gauss/Bf/sparse/512/batch_13,5,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/sparse/512/batch_13,5,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/sparse/512/batch_13,5,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/sparse/512/batch_13,5,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/sparse/1024/batch_14,3,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/sparse/1024/batch_14,3,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/sparse/1024/batch_14,3,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Jg/sparse/1024/batch_14,3,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Gauss/Bf/sparse/1024/batch_14,3,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/sparse/1024/batch_14,3,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/sparse/1024/batch_14,3,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/sparse/1024/batch_14,3,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/singular/16/batch_15,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/singular/16/batch_15,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/singular/16/batch_15,100,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/singular/16/batch_15,100,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/singular/16/batch_15,100,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/singular/16/batch_15,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/singular/16/batch_15,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/singular/16/batch_15,100,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/singular/32/batch_16,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/singular/32/batch_16,100,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/singular/32/batch_16,100,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/singular/32/batch_16,100,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/singular/32/batch_16,100,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/singular/32/batch_16,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/singular/32/batch_16,100,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/singular/32/batch_16,100,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/singular/64/batch_17,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/singular/64/batch_17,50,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/singular/64/batch_17,50,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/singular/64/batch_17,50,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/singular/64/batch_17,50,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/singular/64/batch_17,50,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/singular/64/batch_17,50,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/singular/64/batch_17,50,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/singular/128/batch_18,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/singular/128/batch_18,25,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/singular/128/batch_18,25,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/singular/128/batch_18,25,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/singular/128/batch_18,25,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/singular/128/batch_18,25,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/singular/128/batch_18,25,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/singular/128/batch_18,25,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/singular/256/batch_19,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/singular/256/batch_19,15,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/singular/256/batch_19,15,256,True,7,registered,present,accepted,checks passed
+structured,Bareiss/Jg/singular/256/batch_19,15,256,True,7,registered,present,accepted,checks passed
+structured,Gauss/Bf/singular/256/batch_19,15,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/singular/256/batch_19,15,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/singular/256/batch_19,15,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/singular/256/batch_19,15,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/singular/512/batch_20,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/singular/512/batch_20,5,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/singular/512/batch_20,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Jg/singular/512/batch_20,5,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Gauss/Bf/singular/512/batch_20,5,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/singular/512/batch_20,5,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/singular/512/batch_20,5,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/singular/512/batch_20,5,1024,True,7,registered,present,accepted,checks passed
+structured,Recursion/Bf/singular/1024/batch_21,3,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Recursion/Jg/singular/1024/batch_21,3,8,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Bf/singular/1024/batch_21,3,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Bareiss/Jg/singular/1024/batch_21,3,256,False,0,skipped,n/a,outside limit,dimension exceeds limit
+structured,Gauss/Bf/singular/1024/batch_21,3,1024,True,7,registered,present,accepted,checks passed
+structured,Gauss/Jg/singular/1024/batch_21,3,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Bf/singular/1024/batch_21,3,1024,True,7,registered,present,accepted,checks passed
+structured,LU/Jg/singular/1024/batch_21,3,1024,True,7,registered,present,accepted,checks passed

@@ -1,0 +1,49 @@
+uname -sr 0 Linux 7.3.10-arch1-1
+ 
+getconf PAGE_SIZE 0 4096
+ 
+free -h 0                total        used        free      shared  buff/cache   available
+Mem:            13Gi       4.9Gi       2.6Gi        95Mi       6.0Gi       8.7Gi
+Swap:          6.8Gi          0B       6.8Gi
+ 
+lscpu -C 0 NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
+L1d       32K     128K    8 Data            1   64        1             64
+L1i       64K     256K    4 Instruction     1  256        1             64
+L2       512K       2M    8 Unified         2 1024        1             64
+L3         4M       4M   16 Unified         3 4096        1             64
+ 
+uptime 0  18:31:29 up  5:00,  1 user,  load average: 0.11, 0.16, 0.16
+ 
+c++ --version 0 c++ (GCC) 16.2.1 20260810
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+ 
+cmake --version 0 cmake version 4.5.2
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+ 
+pkg-config --modversion benchmark gtest 0 1.10.0
+1.18.0
+ 
+stat -c %y build/matrices 0 2026-12-31 16:04:08.053933758 +0300
+ 
+3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810] 2.5.5 3.11.2 {0, 1, 2, 3, 4, 5, 6, 7}
+{}
+/etc/os-release NAME="Arch Linux"
+PRETTY_NAME="Arch Linux"
+ID=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://archlinux.org/"
+DOCUMENTATION_URL="https://wiki.archlinux.org/"
+SUPPORT_URL="https://bbs.archlinux.org/"
+BUG_REPORT_URL="https://gitlab.archlinux.org/groups/archlinux/-/issues"
+PRIVACY_POLICY_URL="https://terms.archlinux.org/docs/privacy-policy/"
+LOGO=archlinux-logo
+
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor schedutil
+
+/proc/sys/kernel/randomize_va_space 2
+

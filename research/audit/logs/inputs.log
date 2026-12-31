@@ -1,0 +1,6 @@
+dense_small 7 batches, 1375 matrices, 0 mismatches
+Regression case: 64 1.0 True
+dense_large 14 batches, 1023 matrices, 0 mismatches
+pivoting 18 batches, 870 matrices, 0 mismatches
+structured 21 batches, 894 matrices, 0 mismatches
+cache 12 batches, 285 matrices, 0 mismatches
