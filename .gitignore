@@ -3,6 +3,6 @@ build-release/
 .cache/
 .cpp_tools.json
 compile_commands.json
-tests/build
+tests/__pycache__
 opencode.json
 AGENTS.md

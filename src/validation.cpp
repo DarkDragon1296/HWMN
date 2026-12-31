@@ -27,7 +27,7 @@ Result validate(const io::MatrixBatch &batch, size_t batch_number,
             result = Result::Failed;
             auto precision = errors.precision(std::numeric_limits<double>::max_digits10);
             errors << "Batch " << batch_number << ", matrix " << i + 1
-                   << " (dense, n=" << batch.matrix_size << "), "
+                   << " (" << io::family_name(batch.family) << ", n=" << batch.matrix_size << "), "
                    << algorithm.name << '/' << representation
                    << ": expected " << expected << ", got " << actual
                    << ", absolute error " << std::abs(actual - expected) << '\n';

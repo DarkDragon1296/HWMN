@@ -39,7 +39,8 @@ bool register_batches(const io::Input &input, std::ostream &errors) {
     bool valid = true;
     for (size_t i = 0; i < input.size(); ++i) {
         const auto &batch = input[i];
-        const auto suffix = "/dense/" + std::to_string(batch.matrix_size)
+        const auto suffix = std::string("/") + io::family_name(batch.family)
+                          + "/" + std::to_string(batch.matrix_size)
                           + "/batch_" + std::to_string(i + 1);
         for (const auto &algorithm : validation::ALGORITHMS) {
             const auto result = validation::validate(batch, i + 1, algorithm, errors);

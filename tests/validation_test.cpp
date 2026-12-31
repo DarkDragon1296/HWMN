@@ -30,7 +30,7 @@ TEST(ValidationTest, ChecksBothRepresentationsAgainstReferences) {
 }
 
 TEST(ValidationTest, RejectsPairAndReportsEachFailingMatrix) {
-    std::istringstream source{"1 1 2 dense 1 1 2 2"};
+    std::istringstream source{"1 1 2 triangular 1 1 2 2"};
     auto input = io::read_input(source);
     ASSERT_TRUE(input);
     auto &batch = (*input)[0];
@@ -41,6 +41,7 @@ TEST(ValidationTest, RejectsPairAndReportsEachFailingMatrix) {
         EXPECT_EQ(validation::validate(batch, 1, algorithm, errors),
                   validation::Result::Failed);
         const auto report = errors.str();
+        EXPECT_NE(report.find("(triangular, n=1)"), std::string::npos);
         EXPECT_NE(report.find("matrix 1"), std::string::npos);
         EXPECT_NE(report.find("matrix 2"), std::string::npos);
         EXPECT_NE(report.find("/Bf: expected 1, got 3"), std::string::npos);

@@ -3,6 +3,7 @@
 #include <cmath>
 #include <iostream>
 #include <limits>
+#include <stdexcept>
 #include <string>
 
 using namespace mat;
@@ -11,6 +12,25 @@ using namespace buffers;
 namespace io {
 
 namespace {
+
+constexpr struct {
+    MatrixFamily family;
+    const char *name;
+} FAMILIES[] = {
+    {MatrixFamily::Dense, "dense"},
+    {MatrixFamily::NoSwap, "no_swap"},
+    {MatrixFamily::MaxSwap, "max_swap"},
+    {MatrixFamily::Triangular, "triangular"},
+    {MatrixFamily::Singular, "singular"},
+    {MatrixFamily::Sparse, "sparse"},
+};
+
+std::optional<MatrixFamily> parse_family(const std::string &name) {
+    for (const auto &entry : FAMILIES)
+        if (name == entry.name)
+            return entry.family;
+    return std::nullopt;
+}
 
 bool read_size(std::istream &source, size_t &value) {
     std::string token;
@@ -24,6 +44,13 @@ bool read_size(std::istream &source, size_t &value) {
 
 } // namespace
 
+const char *family_name(MatrixFamily family) {
+    for (const auto &entry : FAMILIES)
+        if (family == entry.family)
+            return entry.name;
+    throw std::invalid_argument("Unknown matrix family");
+}
+
 std::optional<Input> read_input(std::istream &source) {
     constexpr size_t max_size = std::numeric_limits<size_t>::max();
     size_t batch_count = 0;
@@ -36,11 +63,15 @@ std::optional<Input> read_input(std::istream &source) {
     for (size_t b = 0; b < batch_count; ++b) {
         size_t n = 0;
         size_t count = 0;
-        std::string family;
-        if (!read_size(source, n) || !read_size(source, count) ||
-            !(source >> family) || family != "dense") {
+        std::string name;
+        if (!read_size(source, n) || !read_size(source, count) || !(source >> name)) {
             std::cerr << "Invalid header for batch " << b + 1
-                      << " (expected: dimension count dense)\n";
+                      << " (expected: dimension count family)\n";
+            return std::nullopt;
+        }
+        const auto family = parse_family(name);
+        if (!family) {
+            std::cerr << "Unknown family '" << name << "' in batch " << b + 1 << '\n';
             return std::nullopt;
         }
         // Check the space for both copies before forming n * n.
@@ -53,9 +84,9 @@ std::optional<Input> read_input(std::istream &source) {
         }
 
         MatrixBatch &batch = input[b];
-        batch = (MatrixBatch){
+        batch = MatrixBatch{
             .matrix_size = n,
-            .family = MatrixFamily::Dense,
+            .family = *family,
             .bfs = Bfs::create(count),
             .jgs = Jgs::create(count),
             .determinants = VLA<double>::create(count),

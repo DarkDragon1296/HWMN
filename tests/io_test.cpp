@@ -33,6 +33,18 @@ TEST(InputTest, ReadsPairedMatricesAndReferencesAcrossBatches) {
     EXPECT_EQ(second.jgs.at(0).at(0, 0), 0.25);
 }
 
+TEST(InputTest, PreservesFamilyNamesAcrossMixedBatches) {
+    std::istringstream source{
+        "6 1 1 dense 1 1  1 1 no_swap 1 1  1 1 max_swap 1 1 "
+        "1 1 triangular 1 1  1 1 singular 0 0  1 1 sparse 1 1"};
+    auto input = io::read_input(source);
+    ASSERT_TRUE(input);
+    ASSERT_EQ(input->size(), 6U);
+    const char *names[] = {"dense", "no_swap", "max_swap", "triangular", "singular", "sparse"};
+    for (size_t i = 0; i < input->size(); ++i)
+        EXPECT_STREQ(io::family_name((*input)[i].family), names[i]);
+}
+
 TEST(InputTest, RejectsInvalidHeaders) {
     for (const char *text : {"", "-1", "0", "1 0 1 dense", "1 1 -1 dense",
                              "1 1 1 unknown", "1 4294967296 1 dense"}) {

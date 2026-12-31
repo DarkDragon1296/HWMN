@@ -2,10 +2,20 @@
 
 import unittest
 
-from scripts.plot import collect, spread, summarize
+from scripts.plot import collect, select_family, spread, summarize
 
 
 class PlotTest(unittest.TestCase):
+    def test_selects_single_family_and_requires_choice_for_mixed_results(self):
+        rows = [{"name": "LU/Bf/no_swap/8/batch_1", "seconds_per_det": 2}]
+        self.assertEqual(select_family(rows, None), "no_swap")
+        rows.append({"name": "LU/Bf/max_swap/8/batch_2", "seconds_per_det": 3})
+        with self.assertRaises(ValueError):
+            select_family(rows, None)
+        family = select_family(rows, "max_swap")
+        timings, _, _ = summarize(collect(rows, family))
+        self.assertEqual(timings, {("LU", "Bf", 8): 3})
+
     def test_repetitions_do_not_count_aggregate_rows_twice(self):
         name = "LU/Bf/dense/16/batch_1"
         rows = [{"name": name, "seconds_per_det": t} for t in (1, 2, 9)]

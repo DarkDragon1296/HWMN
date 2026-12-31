@@ -18,12 +18,16 @@ project(matrices LANGUAGES CXX)
 # To switch to debug/release mode, add
 # '-DCMAKE_BUILD_TYPE=Release/Debug' to your cmake command
 # This sets the build type to Debug if it hasn't been set
+set(default_build_tests OFF)
+set(default_python_tests OFF)
 if ("${CMAKE_BUILD_TYPE}" STREQUAL "")
   set(CMAKE_BUILD_TYPE Debug)
-  set(BUILD_TESTS ON)
+  set(default_build_tests ON)
+  set(default_python_tests ON)
 endif()
 
-option(BUILD_TESTS "Build the test suite" OFF)
+option(BUILD_TESTS "Build and register C++ tests" ${default_build_tests})
+option(ENABLE_PYTHON_TESTS "Register Python script tests with CTest" ${default_python_tests})
 
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -77,6 +81,7 @@ target_link_libraries(matrices PRIVATE
     benchmark::benchmark
 )
 
-if (BUILD_TESTS)
+if (BUILD_TESTS OR ENABLE_PYTHON_TESTS)
+    enable_testing()
     add_subdirectory(tests)
 endif()

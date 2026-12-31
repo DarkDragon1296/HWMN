@@ -10,7 +10,16 @@ namespace io {
 using Bfs = buffers::VLA<mat::SqMatrixBf<double>>;
 using Jgs = buffers::VLA<mat::SqMatrixJg<double>>;
 
-enum class MatrixFamily { Dense };
+enum class MatrixFamily { 
+    Dense, 
+    NoSwap, 
+    MaxSwap, 
+    Triangular, 
+    Singular, 
+    Sparse 
+};
+
+const char *family_name(MatrixFamily family);
 
 struct MatrixBatch {
     size_t matrix_size = 0;

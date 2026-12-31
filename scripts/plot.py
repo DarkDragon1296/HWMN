@@ -22,6 +22,22 @@ BARS = {"stddev": "±1 sample SD", "iqr": "25th–75th percentiles",
         "minmax": "minimum–maximum", "none": "no error bars"}
 
 
+def select_family(rows, requested):
+    """Keep distinct workloads out of the same timing and speedup summaries."""
+    available = set()
+    for row in rows:
+        match = NAME.fullmatch(row.get("run_name", row.get("name", "")))
+        if match:
+            available.add(match[3])
+    if not available:
+        raise ValueError("no determinant benchmark names found")
+    if requested in available:
+        return requested
+    if requested is None and len(available) == 1:
+        return available.pop()
+    raise ValueError("select --family from: " + ", ".join(sorted(available)))
+
+
 def collect(rows, family, algorithms=COLORS, layouts=STYLES):
     """Keep raw repetitions separate from Google Benchmark's summaries."""
     samples = defaultdict(list)
@@ -166,12 +182,14 @@ def main():
   python3 scripts/plot.py results.json --algorithms LU Gauss --cubic
   python3 scripts/plot.py results.json --layouts Bf --normalize --yscale linear
   python3 scripts/plot.py results.json --plot speedup --output speedup.svg
+  python3 scripts/plot.py paired.json --family max_swap --output max_swap.png
 
 Requires Matplotlib. Use --benchmark_repetitions=7 to record repeated timings.
 Bars are omitted where spread is unavailable. Repeated batches of the same
 size contribute equally: centers and bar lengths are medians across batches.""")
     parser.add_argument("results", type=Path, help="Google Benchmark JSON file")
-    parser.add_argument("--family", default="dense", help="matrix family (default: dense)")
+    parser.add_argument("--family", help="family to plot; required only for mixed results "
+                        "(dense, no_swap, max_swap, triangular, singular, sparse)")
     parser.add_argument("--algorithms", nargs="+", choices=COLORS, default=list(COLORS),
                         help="one or more algorithms (default: all)")
     parser.add_argument("--layouts", nargs="+", choices=STYLES, default=list(STYLES),
@@ -202,8 +220,9 @@ size contribute equally: centers and bar lengths are medians across batches.""")
         parser.error("--cubic and --normalize require a runtime panel")
     try:
         with args.results.open(encoding="utf-8") as source:
-            data = collect(json.load(source)["benchmarks"], args.family,
-                           args.algorithms, args.layouts)
+            rows = json.load(source)["benchmarks"]
+        args.family = select_family(rows, args.family)
+        data = collect(rows, args.family, args.algorithms, args.layouts)
         timings, ratios, bars = summarize(data, args.error_bars)
         if not timings:
             parser.error("no usable determinant timings match the selected filters")
