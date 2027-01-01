@@ -1,10 +1,10 @@
 # Step 1 reproduction record
 
-From the repository root, using the [Step 0 Python environment](../../../environment.md):
+From the repository root, using the [Step 0 Python environment](../../../appendix/environment.md):
 
 ```bash
-python3 -B -m unittest -v research.test_dense_small
-python3 -B -m research.dense_small research/results/01-dense-small/historical-analysis
+python3 -B -m unittest -v research.tools.test_dense_small
+python3 -B -m research.tools.dense_small research/results/01-dense-small/historical-analysis
 ```
 
 Both exited zero. Four tests passed. The second command generated all six
@@ -16,11 +16,11 @@ refuses to reuse `tables/` or `figures/`. To preview a figure at 540 px:
 inkscape research/results/01-dense-small/historical-analysis/figures/overview.svg -w 540 -o /tmp/opencode/overview-preview.png
 ```
 
-[Analysis](../../../dense_small.py) · [Tests](../../../test_dense_small.py) ·
-[Raw timings](../../historical/dense_small.json) · [Generation recipe](../../../00-experimental-integrity.md#dense_small)
+[Analysis](../../../tools/dense_small.py) · [Tests](../../../tools/test_dense_small.py) ·
+[Raw timings](../../historical/dense_small.json) · [Generation recipe](../../../appendix/datasets.md#dense_small)
 
-Inputs also include Step 0's [coverage](../../../audit/coverage.csv) and
-[statistics](../../../audit/variability.csv). No new benchmark invocation.
+Inputs also include Step 0's [coverage](../../../work/audit/coverage.csv) and
+[statistics](../../../work/audit/variability.csv). No new benchmark invocation.
 
 Independent raw CPU-time check (the file uses nanoseconds):
 
